@@ -1,0 +1,2504 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>发货与逾期业务看板 · 3C监管机周报（截至12.11）</title>
+<style>
+  :root {
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+    --bg: #f3f6fc;
+    --bg-grad-1: rgba(37, 99, 235, 0.08);
+    --bg-grad-2: rgba(99, 102, 241, 0.07);
+    --card: #ffffff;
+    --card-sub: #f8fafd;
+    --card-hover: #f1f5fb;
+    --t1: #0f172a;
+    --t2: #334155;
+    --t3: #64748b;
+    --t4: #94a3b8;
+    --line: #e2e8f0;
+    --line-soft: #eef2f7;
+    --muted: #eef2f7;
+    --blue: #2563eb;
+    --blue-dark: #1d4ed8;
+    --cyan: #0ea5e9;
+    --blue-soft: rgba(37, 99, 235, 0.10);
+    --indigo: #4f46e5;
+    --indigo-soft: rgba(79, 70, 229, 0.10);
+    --teal: #0d9488;
+    --teal-soft: rgba(13, 148, 136, 0.10);
+    --red: #e11d48;
+    --red-soft: rgba(225, 29, 72, 0.10);
+    --green: #16a34a;
+    --green-soft: rgba(22, 163, 74, 0.11);
+    --orange: #d97706;
+    --orange-soft: rgba(217, 119, 6, 0.12);
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+    --shadow: 0 4px 20px -4px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
+    --shadow-lg: 0 10px 30px -6px rgba(15, 23, 42, 0.10);
+  }
+  html[data-theme="dark"] {
+    --bg: #0b0f19;
+    --bg-grad-1: rgba(59, 130, 246, 0.12);
+    --bg-grad-2: rgba(139, 92, 246, 0.10);
+    --card: #131926;
+    --card-sub: #1a2234;
+    --card-hover: #212b40;
+    --t1: #f8fafc;
+    --t2: #cbd5e1;
+    --t3: #94a3b8;
+    --t4: #64748b;
+    --line: #243047;
+    --line-soft: #1c2538;
+    --muted: #1e293b;
+    --blue: #3b82f6;
+    --blue-dark: #2563eb;
+    --cyan: #38bdf8;
+    --blue-soft: rgba(59, 130, 246, 0.16);
+    --indigo: #818cf8;
+    --indigo-soft: rgba(129, 140, 248, 0.16);
+    --teal: #2dd4bf;
+    --teal-soft: rgba(45, 212, 191, 0.15);
+    --red: #fb7185;
+    --red-soft: rgba(251, 113, 133, 0.16);
+    --green: #4ade80;
+    --green-soft: rgba(74, 222, 128, 0.15);
+    --orange: #fbbf24;
+    --orange-soft: rgba(251, 191, 36, 0.16);
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+    --shadow: 0 6px 24px -4px rgba(0, 0, 0, 0.45);
+    --shadow-lg: 0 14px 36px -6px rgba(0, 0, 0, 0.6);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: var(--font);
+    color: var(--t1);
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(1100px 420px at 12% -4%, var(--bg-grad-1), transparent 62%),
+      radial-gradient(900px 380px at 88% -6%, var(--bg-grad-2), transparent 58%);
+    background-repeat: no-repeat;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  button, input, select { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  .num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
+  .wb { max-width: 1180px; margin: 0 auto; padding: 24px 20px 48px; transition: max-width 0.25s ease; }
+  .wb.present { max-width: 1420px; }
+
+  /* Editorial Hero Masthead */
+  .head {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 20px 24px;
+    box-shadow: var(--shadow);
+  }
+  .head::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3.5px;
+    background: linear-gradient(90deg, var(--blue), var(--cyan) 45%, var(--indigo) 80%, var(--teal));
+  }
+  .brand-wrap { display: flex; align-items: center; gap: 14px; }
+  .brand-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+    background: linear-gradient(135deg, var(--blue), var(--indigo));
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.24);
+    flex-shrink: 0;
+  }
+  .title-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .title { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+  .pill-biz {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--blue);
+    background: var(--blue-soft);
+    border: 1px solid rgba(37, 99, 235, 0.18);
+    border-radius: 99px;
+    padding: 2px 10px;
+    white-space: nowrap;
+  }
+  .meta-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    margin-top: 6px;
+    align-items: center;
+  }
+  .meta-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    color: var(--t3);
+    background: var(--card-sub);
+    border: 1px solid var(--line-soft);
+    border-radius: 7px;
+    padding: 2px 8px;
+  }
+  .meta { color: var(--t3); font-size: 12.5px; }
+
+  .actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .btn {
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--t1);
+    border-radius: 10px;
+    padding: 7.5px 13px;
+    font-size: 12.5px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.16s ease;
+    box-shadow: var(--shadow-sm);
+    white-space: nowrap;
+  }
+  .btn:hover { background: var(--card-hover); transform: translateY(-1px); }
+  .btn.on {
+    background: var(--t1);
+    color: var(--card);
+    border-color: var(--t1);
+  }
+  .btn-accent {
+    background: linear-gradient(135deg, var(--blue), var(--blue-dark));
+    color: #ffffff;
+    border-color: transparent;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.22);
+  }
+  .btn-accent:hover { background: linear-gradient(135deg, var(--blue-dark), var(--blue)); opacity: 0.95; color: #ffffff; }
+
+  /* Bento KPI Grid */
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 14px;
+    margin: 18px 0;
+  }
+  @media (max-width: 1000px) { .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 620px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .kpi {
+    position: relative;
+    overflow: hidden;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 16px 17px 14px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+  .kpi:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+  .kpi::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--kpi-accent, var(--blue));
+  }
+  .kpi-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+  .kpi .l { color: var(--t3); font-size: 12px; font-weight: 600; }
+  .kpi .v {
+    font-size: 31px;
+    font-weight: 700;
+    line-height: 1.15;
+    margin: 9px 0 8px;
+    letter-spacing: -0.025em;
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+  }
+  .kpi .v small { font-size: 13px; font-weight: 600; color: var(--t3); letter-spacing: 0; }
+  .kpi .s { font-size: 12px; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; color: var(--t2); }
+  .kpi-meter {
+    height: 4px;
+    border-radius: 99px;
+    background: var(--muted);
+    overflow: hidden;
+    margin-top: 11px;
+    display: flex;
+  }
+  .kpi-meter > i { display: block; height: 100%; border-radius: 99px; }
+
+  .tone-good { color: var(--green); }
+  .tone-bad { color: var(--red); }
+  .tone-warn { color: var(--orange); }
+  .kpi-chip {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 99px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .chip-good { color: var(--green); background: var(--green-soft); }
+  .chip-bad { color: var(--red); background: var(--red-soft); }
+  .chip-warn { color: var(--orange); background: var(--orange-soft); }
+  .chip-info { color: var(--blue); background: var(--blue-soft); }
+
+  /* Bento Section Cards */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 20px 22px;
+    box-shadow: var(--shadow);
+    margin-bottom: 18px;
+  }
+  .q-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .sec {
+    font-size: 16.5px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex-wrap: wrap;
+  }
+  .sec-bar {
+    width: 4px;
+    height: 16px;
+    border-radius: 99px;
+    background: linear-gradient(180deg, var(--blue), var(--cyan));
+    display: inline-block;
+  }
+  .cmp-note { color: var(--t3); font-size: 12px; font-weight: 400; }
+
+  /* Quarter Segmented Timeline */
+  .pace-box {
+    font-size: 12px;
+    background: var(--orange-soft);
+    color: var(--orange);
+    border: 1px solid rgba(217, 119, 6, 0.22);
+    border-radius: 99px;
+    padding: 5px 13px;
+    font-weight: 600;
+  }
+  .q-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .q-stat-pill {
+    background: var(--card-sub);
+    border: 1px solid var(--line-soft);
+    border-radius: 11px;
+    padding: 9px 13px;
+    font-size: 12.5px;
+    color: var(--t2);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .q-stat-pill strong { font-size: 14px; font-weight: 700; color: var(--t1); }
+  .track-wrap { position: relative; padding-top: 28px; padding-bottom: 20px; margin-top: 6px; }
+  .track {
+    position: relative;
+    height: 16px;
+    border-radius: 99px;
+    background: var(--muted);
+    display: flex;
+    overflow: visible;
+    box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.06);
+  }
+  .fill-nov {
+    height: 100%;
+    border-radius: 99px 0 0 99px;
+    background: linear-gradient(90deg, #1e40af, #2563eb);
+    transition: width 0.35s ease;
+  }
+  .fill-dec {
+    height: 100%;
+    border-radius: 0 99px 99px 0;
+    background: linear-gradient(90deg, #0284c7, #38bdf8);
+    border-left: 2px solid var(--card);
+    transition: width 0.35s ease;
+  }
+  .marker {
+    position: absolute;
+    top: -6px;
+    bottom: -6px;
+    width: 0;
+    border-left: 2px dashed var(--orange);
+    z-index: 4;
+  }
+  .marker-lbl {
+    position: absolute;
+    top: -24px;
+    transform: translateX(-50%);
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--orange);
+    background: var(--orange-soft);
+    padding: 1px 8px;
+    border-radius: 99px;
+    white-space: nowrap;
+  }
+  .track-ticks {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--t4);
+    margin-top: 7px;
+  }
+  .track-legend {
+    display: flex;
+    gap: 16px;
+    font-size: 11.5px;
+    color: var(--t3);
+    margin-top: 4px;
+    flex-wrap: wrap;
+  }
+  .track-legend span { display: inline-flex; align-items: center; gap: 6px; }
+
+  /* Primary Segmented Navigation */
+  .nav-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 18px 0 16px;
+  }
+  .tabs {
+    display: inline-flex;
+    gap: 5px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 5px;
+    box-shadow: var(--shadow);
+  }
+  .tab {
+    border: 0;
+    background: transparent;
+    border-radius: 10px;
+    padding: 8px 18px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--t2);
+    transition: all 0.16s ease;
+  }
+  .tab:hover { color: var(--t1); background: var(--card-sub); }
+  .tab.on, .tab[aria-pressed="true"] {
+    background: linear-gradient(135deg, var(--blue), var(--indigo));
+    color: #ffffff;
+    box-shadow: 0 3px 10px rgba(37, 99, 235, 0.25);
+  }
+
+  /* Filter & Toolbar Pills */
+  .toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 14px 0 16px;
+    padding: 10px 12px;
+    background: var(--card-sub);
+    border: 1px solid var(--line-soft);
+    border-radius: 12px;
+  }
+  .pill-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .pill-lbl { font-size: 12px; font-weight: 600; color: var(--t3); margin-right: 2px; }
+  .subtab {
+    border: 1px solid var(--line);
+    background: var(--card);
+    border-radius: 8px;
+    padding: 4.5px 11px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--t2);
+    transition: all 0.14s ease;
+  }
+  .subtab:hover { background: var(--card-hover); border-color: var(--t4); }
+  .subtab.on {
+    background: var(--t1);
+    color: var(--card);
+    border-color: var(--t1);
+    font-weight: 600;
+  }
+  .search-in {
+    border: 1px solid var(--line);
+    background: var(--card);
+    border-radius: 8px;
+    padding: 5px 11px;
+    font-size: 12px;
+    min-width: 155px;
+    outline: none;
+    transition: border-color 0.15s ease;
+  }
+  .search-in:focus { border-color: var(--blue); }
+
+  /* Summary Mini Strip */
+  .mini-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 820px) { .mini-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .mini-item {
+    background: var(--card-sub);
+    border: 1px solid var(--line-soft);
+    border-radius: 12px;
+    padding: 11px 14px;
+  }
+  .mini-item .ml { font-size: 11.5px; color: var(--t3); font-weight: 500; }
+  .mini-item .mv { font-size: 16px; font-weight: 700; margin-top: 3px; }
+
+  /* Shipping Ranked Bars with Medals */
+  .bar-legend {
+    display: flex;
+    gap: 18px;
+    font-size: 12px;
+    color: var(--t3);
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+  .bar-legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .dot-paid { width: 10px; height: 10px; border-radius: 3px; background: var(--blue); display: inline-block; }
+  .dot-paying { width: 10px; height: 10px; border-radius: 3px; background: var(--orange); display: inline-block; }
+  .bar-row {
+    display: grid;
+    grid-template-columns: 205px 1fr 118px 72px;
+    align-items: center;
+    gap: 12px;
+    padding: 7.5px 10px;
+    border-radius: 10px;
+    transition: background 0.14s ease;
+  }
+  .bar-row:hover { background: var(--card-sub); }
+  @media (max-width: 640px) {
+    .bar-row { grid-template-columns: 148px 1fr 82px 60px; gap: 8px; }
+  }
+  .bar-name {
+    font-size: 13.5px;
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .rank-badge {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: var(--muted);
+    color: var(--t3);
+  }
+  .rank-1 { background: linear-gradient(135deg, #fef3c7, #fde68a); color: #b45309; border: 1px solid rgba(217,119,6,0.25); }
+  .rank-2 { background: linear-gradient(135deg, #e2e8f0, #cbd5e1); color: #334155; border: 1px solid rgba(100,116,139,0.25); }
+  .rank-3 { background: linear-gradient(135deg, #ffedd5, #fed7aa); color: #c2410c; border: 1px solid rgba(234,88,12,0.25); }
+  html[data-theme="dark"] .rank-1 { background: rgba(245, 158, 11, 0.22); color: #fbbf24; }
+  html[data-theme="dark"] .rank-2 { background: rgba(148, 163, 184, 0.22); color: #e2e8f0; }
+  html[data-theme="dark"] .rank-3 { background: rgba(249, 115, 22, 0.22); color: #fb923c; }
+
+  .type-tag {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 600;
+    border-radius: 5px;
+    padding: 1px 6px;
+    margin-left: 4px;
+    vertical-align: middle;
+  }
+  .type-station { color: var(--indigo); background: var(--indigo-soft); }
+  .type-person { color: var(--teal); background: var(--teal-soft); }
+
+  .bar-track {
+    height: 16px;
+    border-radius: 99px;
+    background: var(--muted);
+    overflow: hidden;
+    display: flex;
+  }
+  .bar-fill-paid {
+    height: 100%;
+    background: linear-gradient(90deg, var(--blue), var(--cyan));
+    transition: width 0.25s ease;
+  }
+  .bar-fill-pay {
+    height: 100%;
+    background: repeating-linear-gradient(
+      -45deg,
+      var(--orange),
+      var(--orange) 4px,
+      rgba(245, 158, 11, 0.62) 4px,
+      rgba(245, 158, 11, 0.62) 8px
+    );
+    transition: width 0.25s ease;
+  }
+  .bar-val { font-size: 13.5px; font-weight: 700; text-align: right; white-space: nowrap; }
+  .bar-val small { font-size: 11px; font-weight: 600; color: var(--orange); margin-left: 4px; }
+
+  /* Badges */
+  .badge {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 600;
+    text-align: center;
+    border-radius: 99px;
+    padding: 2px 9px;
+    white-space: nowrap;
+  }
+  .b-down { color: var(--red); background: var(--red-soft); }
+  .b-up { color: var(--green); background: var(--green-soft); }
+  .b-new { color: var(--blue); background: var(--blue-soft); }
+  .b-warn { color: var(--orange); background: var(--orange-soft); }
+  .b-flat { color: var(--t3); background: var(--muted); }
+
+  /* Refined Data Tables */
+  .table-scroll {
+    overflow-x: auto;
+    width: 100%;
+    border: 1px solid var(--line-soft);
+    border-radius: 12px;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th {
+    text-align: left;
+    color: var(--t3);
+    font-weight: 600;
+    font-size: 11.5px;
+    padding: 10px 9px;
+    border-bottom: 1px solid var(--line);
+    background: var(--card-sub);
+    white-space: nowrap;
+  }
+  td {
+    padding: 9.5px 9px;
+    border-bottom: 1px solid var(--line-soft);
+    vertical-align: middle;
+  }
+  tbody tr:last-child td { border-bottom: 0; }
+  tbody tr:hover td { background: var(--card-hover); }
+  th.r, td.r { text-align: right; }
+  th.c, td.c { text-align: center; }
+
+  .cmp-bar { height: 7px; border-radius: 99px; background: var(--muted); overflow: hidden; min-width: 72px; }
+  .cmp-bar i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--blue), var(--cyan)); }
+  .row-total td {
+    font-weight: 700;
+    border-top: 1.5px solid var(--line);
+    background: var(--card-sub);
+  }
+
+  /* Due Table specifics */
+  .due-table { font-size: 12px; }
+  .due-table th { font-size: 11px; padding: 8px 6.5px; }
+  .due-table td { padding: 8px 6.5px; }
+  .sub { display: block; font-size: 10.5px; font-weight: 400; color: var(--t3); margin-top: 1px; }
+  .prev { display: block; font-size: 10px; color: var(--t4); margin-top: 1px; }
+  .warn-row td { background: rgba(225, 29, 72, 0.04); }
+  .warn-row:hover td { background: rgba(225, 29, 72, 0.08); }
+  .rate-tag {
+    display: inline-block;
+    min-width: 28px;
+    text-align: center;
+    border-radius: 7px;
+    padding: 2px 8px;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+  .r-s { color: var(--green); background: var(--green-soft); border: 1px solid rgba(22,163,74,0.2); }
+  .r-a { color: var(--blue); background: var(--blue-soft); border: 1px solid rgba(37,99,235,0.2); }
+  .r-b { color: var(--orange); background: var(--orange-soft); border: 1px solid rgba(217,119,6,0.22); }
+  .r-c { color: var(--red); background: var(--red-soft); border: 1px solid rgba(225,29,72,0.22); }
+  .r-d { color: #fff; background: var(--red); }
+  .over10-pill {
+    display: inline-block;
+    font-size: 9.5px;
+    font-weight: 700;
+    color: var(--red);
+    background: var(--red-soft);
+    border-radius: 4px;
+    padding: 1px 5px;
+    margin-top: 3px;
+    white-space: nowrap;
+  }
+  .rule-diff {
+    display: block;
+    font-size: 9.5px;
+    color: var(--t4);
+    margin-top: 2px;
+    white-space: nowrap;
+  }
+  .due-st { font-size: 11.5px; color: var(--t2); line-height: 1.4; max-width: 160px; }
+  .due-st.warn { color: var(--red); font-weight: 600; }
+
+  /* Editorial 3-Column Insight Callout Cards */
+  .insight-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+  }
+  @media (max-width: 860px) { .insight-grid { grid-template-columns: 1fr; } }
+  .insight-card {
+    background: var(--card-sub);
+    border: 1px solid var(--line-soft);
+    border-left: 3.5px solid var(--ins-color, var(--blue));
+    border-radius: 12px;
+    padding: 13px 15px;
+  }
+  .insight-tag {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ins-color, var(--blue));
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .insight-body { font-size: 12.8px; color: var(--t2); line-height: 1.72; }
+
+  /* Charts */
+  .chart-card {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px 18px;
+    background: var(--card-sub);
+  }
+  .chart-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .chart-card .ct { font-size: 14px; font-weight: 700; color: var(--t1); }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 8px; margin-bottom: 10px; }
+  .leg-btn {
+    border: 1px solid var(--line);
+    background: var(--card);
+    border-radius: 99px;
+    padding: 3px 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--t2);
+    transition: all 0.15s ease;
+  }
+  .leg-btn:hover { border-color: var(--t4); }
+  .leg-btn.off { opacity: 0.36; text-decoration: line-through; }
+  .leg-dot { width: 9px; height: 9px; border-radius: 3px; display: inline-block; }
+  .chart-box { width: 100%; height: 305px; position: relative; user-select: none; }
+  .chart-tip {
+    position: absolute;
+    pointer-events: none;
+    background: rgba(15, 23, 42, 0.95);
+    color: #f8fafc;
+    font-size: 11.5px;
+    border-radius: 12px;
+    padding: 10px 12px;
+    z-index: 30;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.32);
+    display: none;
+    min-width: 185px;
+  }
+  .tt-head { font-weight: 700; font-size: 12px; margin-bottom: 6px; padding-bottom: 5px; border-bottom: 1px solid rgba(255,255,255,0.14); }
+  .tt-row { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 2px 0; }
+  .tt-left { display: inline-flex; align-items: center; gap: 6px; color: #e2e8f0; }
+  .tt-dot { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
+
+  /* Quadrant Cards */
+  .quad-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+  }
+  @media (max-width: 760px) { .quad-grid { grid-template-columns: 1fr; } }
+  .quad-card {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px 16px;
+    background: var(--card-sub);
+  }
+  .quad-title { font-size: 13.5px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+  .quad-desc { font-size: 12px; color: var(--t3); margin-bottom: 9px; }
+  .quad-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .q-tag {
+    font-size: 12px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 3.5px 9px;
+  }
+
+  /* Archive Accordions */
+  .archive {
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    margin: 9px 0;
+    overflow: hidden;
+    background: var(--card);
+  }
+  .archive > summary {
+    cursor: pointer;
+    padding: 12px 16px;
+    font-size: 13.5px;
+    font-weight: 600;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    background: var(--card-sub);
+    transition: background 0.14s ease;
+  }
+  .archive > summary:hover { background: var(--card-hover); }
+  .archive > summary::-webkit-details-marker { display: none; }
+  .archive > summary .arc-meta { color: var(--t3); font-size: 12px; font-weight: 500; }
+  .archive[open] > summary { border-bottom: 1px solid var(--line); }
+  .archive-body { padding: 10px 12px 14px; overflow-x: auto; }
+
+  /* Modal & Permanent Share Guide */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.58);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 100;
+  }
+  .modal {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    max-width: 740px;
+    width: 100%;
+    max-height: 88vh;
+    overflow-y: auto;
+    padding: 22px 24px;
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.32);
+  }
+  .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  .modal-title { font-size: 18px; font-weight: 700; }
+  .share-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 10px;
+    margin: 12px 0 16px;
+  }
+  .share-step {
+    background: var(--card-sub);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+  .share-step h4 { font-size: 13px; font-weight: 700; color: var(--t1); margin-bottom: 5px; }
+  .share-step p { font-size: 12px; color: var(--t2); line-height: 1.6; }
+  .code-pre {
+    background: var(--card-sub);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11.5px;
+    color: var(--t2);
+    overflow-x: auto;
+    max-height: 200px;
+    line-height: 1.55;
+    margin: 8px 0;
+  }
+  .export-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 8px; margin: 12px 0; }
+  .toast {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    background: var(--t1);
+    color: var(--card);
+    padding: 10px 16px;
+    border-radius: 11px;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.28);
+    z-index: 200;
+    opacity: 0;
+    transform: translateY(8px);
+    pointer-events: none;
+    transition: all 0.2s ease;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  .hidden { display: none !important; }
+  .foot {
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    color: var(--t3);
+    font-size: 12px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* Presentation Mode Scaling */
+  .present .title { font-size: 30px; }
+  .present .meta-chip { font-size: 14px; }
+  .present .sec { font-size: 21px; }
+  .present .kpi .v { font-size: 40px; }
+  .present .kpi .l, .present .kpi .s { font-size: 14px; }
+  .present .track { height: 20px; }
+  .present .bar-row { grid-template-columns: 245px 1fr 145px 90px; padding: 10px 10px; }
+  .present .bar-name, .present .bar-val { font-size: 18px; }
+  .present .bar-track { height: 22px; }
+  .present .insight-body { font-size: 15.5px; line-height: 1.85; }
+  .present table, .present .due-table { font-size: 14.5px; }
+  .present th, .present .due-table th { font-size: 13px; }
+  .present .chart-box { height: 380px; }
+  .present .tab { font-size: 16px; padding: 10px 22px; }
+</style>
+</head>
+<body>
+<div class="wb" id="root">
+  <!-- Header Masthead -->
+  <header class="head">
+    <div class="brand-wrap">
+      <div class="brand-icon" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-6"/>
+        </svg>
+      </div>
+      <div>
+        <div class="title-row">
+          <h1 class="title" id="hdrTitle">发货与逾期业务看板</h1>
+          <span class="pill-biz">3C 监管机业务 · 周五例会版</span>
+        </div>
+        <div class="meta-chips" id="hdrMeta"></div>
+      </div>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn btn-accent" id="shareGuideBtn">共享固定链接</button>
+      <button type="button" class="btn" id="dataCenterBtn">导出 / 周五模板</button>
+      <button type="button" class="btn" id="themeBtn" aria-pressed="false">深色模式</button>
+      <button type="button" class="btn" id="presentBtn" aria-pressed="false">演示模式</button>
+      <button type="button" class="btn" id="fsBtn">全屏展示</button>
+    </div>
+  </header>
+
+  <!-- 5 Core Bento KPI Cards -->
+  <section class="kpis" id="kpiGrid" aria-label="核心业务指标"></section>
+
+  <!-- Quarter Target Progress & Pace Card -->
+  <section class="card" aria-label="季度目标进度">
+    <div class="q-head">
+      <div class="sec">
+        <i class="sec-bar"></i>
+        <span>季度目标进度（11–1 月）</span>
+        <span class="cmp-note" id="qDayNote"></span>
+      </div>
+      <div class="pace-box num" id="qPaceBox"></div>
+    </div>
+
+    <div class="track-wrap">
+      <div class="track">
+        <div class="fill-nov" id="qFillNov" title="11月已发 440 台 (27.5%)"></div>
+        <div class="fill-dec" id="qFillBar" title="12月已发 194 台 (12.1%)"></div>
+        <div class="marker" id="qTimeMarker">
+          <span class="marker-lbl num" id="qMarkerLbl"></span>
+        </div>
+      </div>
+      <div class="track-ticks num">
+        <span>0 台 (0%)</span>
+        <span>400 台 (25%)</span>
+        <span>800 台 (50%)</span>
+        <span>1200 台 (75%)</span>
+        <span>1600 台 (100%)</span>
+      </div>
+      <div class="track-legend">
+        <span><i class="dot-paid" style="background:#1e40af;"></i>11月贡献 440 台（27.5%）</span>
+        <span><i class="dot-paid" style="background:#0ea5e9;"></i>12月贡献 194 台（12.1%）</span>
+      </div>
+    </div>
+
+    <div class="q-stats" id="qStatsLine"></div>
+  </section>
+
+  <!-- Primary View Switcher -->
+  <div class="nav-bar">
+    <div class="tabs" role="tablist" aria-label="主视图切换">
+      <button type="button" class="tab on" id="tabShip" aria-pressed="true">发货总览</button>
+      <button type="button" class="tab" id="tabDue" aria-pressed="false">逾期风险</button>
+      <button type="button" class="tab" id="tabCross" aria-pressed="false">产风联动矩阵</button>
+    </div>
+    <div class="cmp-note" id="viewQuickHint">当前评级标准：严格按一期坏账率自动评级（S&lt;3% / A 3–5% / B 5–8% / C 8–12% / D≥12%）</div>
+  </div>
+
+  <!-- PANEL 1: 发货总览 -->
+  <section id="panelShip">
+    <div class="card">
+      <div class="sec">
+        <i class="sec-bar"></i>
+        <span id="shipRankTitle">本月发货排行</span>
+        <span class="cmp-note" id="shipRankSub"></span>
+      </div>
+
+      <div class="toolbar">
+        <div class="pill-group" id="shipFilterBar">
+          <span class="pill-lbl">筛选：</span>
+          <button type="button" class="subtab on" data-sfilter="all">全部渠道 (13)</button>
+          <button type="button" class="subtab" data-sfilter="top5">TOP5 主力 (5)</button>
+          <button type="button" class="subtab" data-sfilter="station">驻点监管 (2)</button>
+          <button type="button" class="subtab" data-sfilter="person">个人渠道 (5)</button>
+          <button type="button" class="subtab" data-sfilter="paying">待付购买金 (4)</button>
+        </div>
+        <div class="pill-group" id="shipSortBar">
+          <span class="pill-lbl">排序：</span>
+          <button type="button" class="subtab on" data-ssort="v">本月发货 ↓</button>
+          <button type="button" class="subtab" data-ssort="delta">周净增量 ↓</button>
+          <button type="button" class="subtab" data-ssort="pay">支付中 ↓</button>
+        </div>
+      </div>
+
+      <div class="mini-strip" id="shipMiniStrip"></div>
+
+      <div class="bar-legend">
+        <span><i class="dot-paid"></i>附属账单已付清（180 台 · 92.8%）</span>
+        <span><i class="dot-paying"></i>购买金支付中（14 台：GEEX 7 · 苏州 5 · 薛浩 1 · 荣正 1）</span>
+      </div>
+      <div id="bars"></div>
+    </div>
+
+    <div class="card">
+      <div class="sec" style="margin-bottom: 12px;">
+        <i class="sec-bar"></i>
+        <span id="shipCmpTitle">渠道发货周对比与关联风控</span>
+        <span class="cmp-note">自动联动一期坏账评级与总逾期警戒状态</span>
+      </div>
+      <div class="table-scroll" id="shipCmp"></div>
+      <div class="insight-grid" id="shipFindings"></div>
+    </div>
+  </section>
+
+  <!-- PANEL 2: 逾期风险 -->
+  <section id="panelDue" class="hidden">
+    <div class="card">
+      <div class="q-head" style="margin-bottom: 12px;">
+        <div class="sec">
+          <i class="sec-bar"></i>
+          <span>逾期率周度趋势（6 周连续追踪）</span>
+          <span class="cmp-note">点击图例单独显隐折线 · 悬浮查看坏账/账单笔数</span>
+        </div>
+        <div class="pill-group">
+          <button type="button" class="subtab on" id="toggleLabelsBtn">显示数值</button>
+          <button type="button" class="subtab on" id="toggleWarnLineBtn">10% 警戒线</button>
+          <button type="button" class="subtab" id="resetSeriesBtn">重置图例</button>
+        </div>
+      </div>
+
+      <div class="pill-group" id="trendMainTabs" style="margin-bottom: 10px;">
+        <button type="button" class="subtab on" data-panel="main">大盘总览</button>
+        <button type="button" class="subtab" data-panel="period">按期别对比渠道</button>
+        <button type="button" class="subtab" data-panel="channel">按渠道追踪各期</button>
+      </div>
+
+      <div class="pill-group hidden" id="periodSubTabs" style="margin-bottom: 10px;"></div>
+      <div class="pill-group hidden" id="chSubTabs" style="margin-bottom: 10px;"></div>
+
+      <div class="chart-card">
+        <div class="chart-head">
+          <div class="ct" id="activeChartTitle">大盘各期坏账率 / 逾期率走势（%）</div>
+          <div class="cmp-note" id="activeChartSub">统计周期：11.06 – 12.11</div>
+        </div>
+        <div class="legend" id="trendLegend"></div>
+        <div class="chart-box" id="trendCanvas"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="sec" style="margin-bottom: 12px;">
+        <i class="sec-bar"></i>
+        <span>大盘周度汇总对照</span>
+        <span class="cmp-note">一行一周 · 率值下方为坏账/账单笔数 · 自动核算 M2+ 笔数</span>
+      </div>
+      <div class="table-scroll" id="summaryWrap"></div>
+    </div>
+
+    <div class="card">
+      <div class="q-head">
+        <div class="sec">
+          <i class="sec-bar"></i>
+          <span>各渠道逾期率与评级明细</span>
+          <span class="cmp-note">本期 12.11 vs 上期 12.04 · 默认按一期坏账率公式评级，总逾期≥10% 单独红标预警</span>
+        </div>
+        <div class="pill-group">
+          <button type="button" class="subtab on" id="ratingModeBtn">评级显示：周报原评级</button>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="pill-group" id="dueFilterBar">
+          <span class="pill-lbl">筛选：</span>
+          <button type="button" class="subtab on" data-dfilter="all">全部 (13)</button>
+          <button type="button" class="subtab" data-dfilter="risk">高逾期 ≥10% / 预警 (5)</button>
+          <button type="button" class="subtab" data-dfilter="bc">B / C 级 (7)</button>
+          <button type="button" class="subtab" data-dfilter="s">S 级零坏账 (6)</button>
+        </div>
+        <div class="pill-group" id="dueSortBar">
+          <span class="pill-lbl">排序：</span>
+          <button type="button" class="subtab on" data-dsort="default">原周报序</button>
+          <button type="button" class="subtab" data-dsort="bills">账单规模 ↓</button>
+          <button type="button" class="subtab" data-dsort="all">账单逾期率 ↓</button>
+          <button type="button" class="subtab" data-dsort="p1">一期坏账率 ↓</button>
+          <button type="button" class="subtab" data-dsort="delta">环比升幅 ↓</button>
+          <input type="search" class="search-in" id="dueSearchInput" placeholder="搜索渠道名称..." aria-label="搜索渠道名称" />
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table class="due-table">
+          <thead>
+            <tr>
+              <th>渠道</th>
+              <th class="r">一期坏账率<span class="sub">本周 / 上周</span></th>
+              <th class="r">二期坏账率<span class="sub">本周 / 上周</span></th>
+              <th class="r">三期坏账率<span class="sub">本周 / 上周</span></th>
+              <th class="r">四期坏账率<span class="sub">本周 / 上周</span></th>
+              <th class="r">五期坏账率<span class="sub">本周 / 上周</span></th>
+              <th class="r">六期坏账率<span class="sub">本周 / 上周</span></th>
+              <th class="r">账单逾期率<span class="sub">本周 / 上周</span></th>
+              <th class="r">订单完成率<span class="sub">本周 / 上周</span></th>
+              <th class="c">周环比</th>
+              <th class="c">一期评级</th>
+              <th>风控状态</th>
+            </tr>
+          </thead>
+          <tbody id="dueBody"></tbody>
+        </table>
+      </div>
+
+      <div class="insight-grid" id="dueFindings"></div>
+    </div>
+
+    <div class="card">
+      <div class="q-head" style="margin-bottom: 10px;">
+        <div class="sec">
+          <i class="sec-bar"></i>
+          <span>历史周归档明细（11.06 – 12.11）</span>
+          <span class="cmp-note">每周完整快照留存 · 点击周次展开</span>
+        </div>
+        <button type="button" class="btn" id="toggleAllArchBtn">全部展开</button>
+      </div>
+      <div id="archiveWrap"></div>
+    </div>
+  </section>
+
+  <!-- PANEL 3: 产风联动矩阵 -->
+  <section id="panelCross" class="hidden">
+    <div class="card">
+      <div class="q-head" style="margin-bottom: 10px;">
+        <div class="sec">
+          <i class="sec-bar"></i>
+          <span>渠道发货 × 逾期风控四象限矩阵</span>
+          <span class="cmp-note">横轴：12月发货台数 · 纵轴：存量账单逾期率 · 气泡大小：存量一期账单数</span>
+        </div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-box" id="quadChartBox"></div>
+      </div>
+
+      <div class="quad-grid" id="quadSummaryCards"></div>
+    </div>
+
+    <div class="card">
+      <div class="q-head" style="margin-bottom: 12px;">
+        <div class="sec">
+          <i class="sec-bar"></i>
+          <span>全渠道产风全景对照表（16 个活跃/存量渠道）</span>
+          <span class="cmp-note">合并本月发货进度、购买金支付状态与存量账单评级</span>
+        </div>
+        <button type="button" class="btn" id="exportCrossCsvBtn">导出全景 CSV</button>
+      </div>
+      <div class="table-scroll" id="crossTableWrap"></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="foot">
+    <div>数据源：上周发货与逾期分析.xlsx · 统一评级标准：一期坏账率 S&lt;3% / A 3–5% / B 5–8% / C 8–12% / D≥12%（总逾期≥10% 叠加预警）</div>
+    <div>固定更新机制：每周五追加周度快照</div>
+  </footer>
+</div>
+
+<!-- Export, Permanent URL Sharing & Friday Update Center Modal -->
+<div class="modal-backdrop hidden" id="dataModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-title" id="modalTitle">固定链接共享 · 报表导出与每周五更新中心</div>
+      <button type="button" class="btn" id="closeModalBtn">关闭</button>
+    </div>
+
+    <div style="background:var(--blue-soft);border:1px solid rgba(37,99,235,0.2);border-radius:12px;padding:12px 14px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+      <div style="font-size:12.5px;color:var(--t1);">
+        <strong>一键下载独立网页包（index.html）</strong><br/>
+        <span style="color:var(--t2);">零外部依赖单文件，可直接发到飞书/微信群点开，或上传至固定网址覆盖更新。</span>
+      </div>
+      <button type="button" class="btn btn-accent" id="dlHtmlBtn">下载 index.html</button>
+    </div>
+
+    <div style="font-size:13px;font-weight:700;margin-top:6px;">如何拥有一个「永久不变」的共享看板链接？</div>
+    <div class="share-steps">
+      <div class="share-step">
+        <h4>方案 1：Cloudflare / EdgeOne Pages（推荐）</h4>
+        <p>免费创建固定项目网址（如 <code>3c-report.pages.dev</code>）。每周五我把更新后的 <code>index.html</code> 发给你，拖入后台覆盖部署（10秒完成），所有人打开同一个链接即为最新周报。</p>
+      </div>
+      <div class="share-step">
+        <h4>方案 2：GitHub Pages 版本托管</h4>
+        <p>建一个仓库开启 Pages，拥有固定网址且自动保留每周五历史版本记录；每周五替换仓库内的 <code>index.html</code> 即可自动刷新线上看板。</p>
+      </div>
+      <div class="share-step">
+        <h4>方案 3：飞书云盘 / 企业知识库固定页</h4>
+        <p>在飞书知识库或共享文件夹放置固定入口链接，每周五上传新版本覆盖原文件，群公告里的置顶链接无需每周更换。</p>
+      </div>
+    </div>
+
+    <div style="font-size:13px;font-weight:700;margin-top:10px;">导出 Excel 兼容明细表（CSV）</div>
+    <div class="export-grid">
+      <button type="button" class="btn" id="dlShipCsvBtn">下载本月发货周报 (.csv)</button>
+      <button type="button" class="btn" id="dlDueCsvBtn">下载渠道逾期明细 (.csv)</button>
+      <button type="button" class="btn" id="dlTrendCsvBtn">下载 6 周大盘趋势 (.csv)</button>
+    </div>
+
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px;">
+      <span style="font-size:12.5px; font-weight:700;">周五增量更新数据模板（直接发表格/截图给我即可）</span>
+      <button type="button" class="btn" id="copyTplBtn">复制更新模板</button>
+    </div>
+    <pre class="code-pre" id="tplPre"></pre>
+  </div>
+</div>
+
+<div class="toast" id="toastBox" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  // ==================== 单一结构化数据源（每周五仅需更新此处） ====================
+  var DASHBOARD_DATA = {
+    meta: {
+      title: "发货与逾期业务看板",
+      dueDate: "12.11",
+      prevDueDate: "12.04",
+      shipRange: "12.1–12.11",
+      prevShipRange: "12.1–12.07",
+      shipDaysElapsed: 11,
+      novFinalUnits: 440,
+      novDays: 30,
+      quarterLabel: "11–1 月",
+      quarterTarget: 1600,
+      quarterTotalDays: 92,
+      quarterElapsedDays: 41
+    },
+    ship: [
+      { name: "苏州", type: "", v: 59, pay: 5, prev: 38, share: "30.41%" },
+      { name: "GEEX", type: "", v: 39, pay: 7, prev: 22, share: "20.10%" },
+      { name: "山东监管（闫虎）", type: "驻点", v: 24, pay: 0, prev: 16, share: "12.37%" },
+      { name: "骁东", type: "", v: 19, pay: 0, prev: 17, share: "9.79%" },
+      { name: "商丘李总", type: "个人", v: 16, pay: 0, prev: 7, share: "8.25%" },
+      { name: "薛浩", type: "个人", v: 15, pay: 1, prev: 13, share: "7.73%" },
+      { name: "高总", type: "", v: 9, pay: 0, prev: 2, share: "4.64%" },
+      { name: "刘星", type: "个人", v: 6, pay: 0, prev: 3, share: "3.09%" },
+      { name: "环龙（上海监管）", type: "驻点", v: 2, pay: 0, prev: 1, share: "1.03%" },
+      { name: "荣正", type: "", v: 2, pay: 1, prev: 1, share: "1.03%" },
+      { name: "李泽钰", type: "个人", v: 1, pay: 0, prev: 0, share: "0.52%" },
+      { name: "金城", type: "", v: 1, pay: 0, prev: 0, share: "0.52%" },
+      { name: "阿诺", type: "个人", v: 1, pay: 0, prev: 1, share: "0.52%" }
+    ],
+    shipInsights: [
+      { tag: "01 · 规模与头部集中度", color: "var(--blue)", text: "12.1–12.11 累计发货 <strong>194 台</strong>：苏州 59 台（30.41%）、GEEX 39 台（20.10%）双主力合计 <strong>98 台（50.5%）</strong>首破半数；TOP5（含山东 24、骁东 19、商丘 16）共 157 台，占全盘 80.9%。" },
+      { tag: "02 · 购买金与附属账单回款", color: "var(--teal)", text: "194 台中全部附属账单已付清 <strong>180 台（92.8%）</strong>；购买金支付中 <strong>14 台</strong>（GEEX 7、苏州 5、薛浩 1、荣正 1），需跟进 GEEX 与苏州在途购买金按期落账。" },
+      { tag: "03 · 周环比提速与季度缺口", color: "var(--orange)", text: "较上周（121 台）净增 <strong>+73 台</strong>，10 家增长、2 家新增、0 下滑（苏州 +21、GEEX +17、商丘 +9）。季度已完成 634/1600 台（39.6%），落后时间进度 4.9pt，剩余 51 天需日均 <strong>18.9 台</strong>。" }
+    ],
+    dueInsights: [
+      { tag: "01 · 大盘连续两周回升", color: "var(--red)", text: "账单逾期率 <strong>9.63%</strong>（164/1703，环比 ↑0.73pt）；一期 5.70%（↑0.42pt）、二期 4.03%（↑0.44pt）、三期 2.04%（↓0.17pt）、四期 1.42%（持平）、五期清零；订单完成率 6.11%（104/1703）。" },
+      { tag: "02 · 重点渠道环比异动", color: "var(--orange)", text: "环比上升集中在薛浩（+1.36pt 至 10.58%）、苏州（+1.22pt 至 9.59%）、环龙（+0.67pt 至 10.74%）、即科（+0.50pt 至 10.20%）及商丘二期新增 1 笔；M2+ 维持 <strong>5 笔</strong>（即科四期 3 + 苏州四期 2）。" },
+      { tag: "03 · 严格一期口径评级分布", color: "var(--blue)", text: "按一期坏账率统一评级：<strong>S 级 6 家</strong>（李泽钰、刘星、阿诺、骁东、楷航、荣正均 0%）、<strong>A 级 2 家</strong>（商丘 3.70%、即科 4.79%）、<strong>B 级 5 家</strong>（环龙、苏州、优品、薛浩、山东），本期无 C/D 级；4 家总逾期≥10% 已单独挂红标预警。" }
+    ]
+  };
+
+  var prevDue = [
+    { name: "即科", p1: "4.77%", p1n: "30/629", p2: "4.16%", p2n: "21/505", p3: "2.73%", p3n: "8/293", p4: "1.52%", p4n: "2/132", p5: "0%", p5n: "0/41", p6: "—", p6n: "0/0", all: "9.70%", alln: "61/629", done: "4.45%", donen: "28 单", r: "B", rc: "r-b", delta: "+1.16pt", dcls: "b-down" },
+    { name: "苏州", p1: "5.07%", p1n: "23/454", p2: "4.14%", p2n: "11/266", p3: "1.59%", p3n: "2/126", p4: "3.45%", p4n: "2/58", p5: "—", p5n: "0/0", p6: "—", p6n: "0/0", all: "8.37%", alln: "38/454", done: "4.85%", donen: "22 单", r: "B", rc: "r-b", delta: "+0.64pt", dcls: "b-down" },
+    { name: "薛浩", p1: "6.80%", p1n: "14/206", p2: "3.39%", p2n: "4/118", p3: "2.04%", p3n: "1/49", p4: "0%", p4n: "0/12", p5: "—", p5n: "0/0", p6: "—", p6n: "0/0", all: "9.22%", alln: "19/206", done: "2.43%", donen: "5 单", r: "C", rc: "r-c", delta: "-0.14pt", dcls: "b-up" },
+    { name: "山东监管（闫虎）", p1: "7.89%", p1n: "12/152", p2: "0%", p2n: "0/100", p3: "0%", p3n: "0/55", p4: "0%", p4n: "0/19", p5: "—", p5n: "0/0", p6: "—", p6n: "0/0", all: "7.89%", alln: "12/152", done: "6.58%", donen: "10 单", r: "B", rc: "r-b", delta: "-2.11pt", dcls: "b-up" },
+    { name: "优品", p1: "7.14%", p1n: "1/14", p2: "7.69%", p2n: "1/13", p3: "8.33%", p3n: "1/12", p4: "0%", p4n: "0/10", p5: "0%", p5n: "0/9", p6: "—", p6n: "0/0", all: "21.43%", alln: "3/14", done: "7.14%", donen: "1 单", r: "B", rc: "r-b", delta: "0pt", dcls: "b-flat" },
+    { name: "商丘李总", p1: "3.17%", p1n: "2/63", p2: "1.79%", p2n: "1/56", p3: "0%", p3n: "0/30", p4: "—", p4n: "0/0", p5: "—", p5n: "0/0", p6: "—", p6n: "0/0", all: "4.76%", alln: "3/63", done: "3.17%", donen: "2 单", r: "A", rc: "r-a", delta: "+1.12pt", dcls: "b-down" },
+    { name: "环龙（上海监管）", p1: "5.04%", p1n: "7/139", p2: "4.08%", p2n: "4/98", p3: "2.99%", p3n: "2/67", p4: "0%", p4n: "0/51", p5: "2.94%", p5n: "1/34", p6: "—", p6n: "0/0", all: "10.07%", alln: "14/139", done: "17.99%", donen: "25 单", r: "B", rc: "r-b", delta: "-0.46pt", dcls: "b-up" },
+    { name: "刘星", p1: "0%", p1n: "0/15", p2: "0%", p2n: "0/10", p3: "0%", p3n: "0/2", p4: "—", p4n: "0/0", p5: "—", p5n: "0/0", p6: "—", p6n: "0/0", all: "0%", alln: "0/15", done: "6.67%", donen: "1 单", r: "S", rc: "r-s", delta: "0pt", dcls: "b-flat" },
+    { name: "阿诺", p1: "0%", p1n: "0/10", p2: "0%", p2n: "0/3", p3: "—", p3n: "0/0", p4: "—", p4n: "0/0", p5: "—", p5n: "0/0", p6: "—", p6n: "0/0", all: "0%", alln: "0/10", done: "0%", donen: "0 单", r: "S", rc: "r-s", delta: "0pt", dcls: "b-flat" },
+    { name: "楷航", p1: "0%", p1n: "0/3", p2: "0%", p2n: "0/1", p3: "—", p3n: "0/0", p4: "—", p4n: "0/0", p5: "—", p5n: "0/0", p6: "—", p6n: "0/0", all: "0%", alln: "0/3", done: "0%", donen: "0 单", r: "S", rc: "r-s", delta: "0pt", dcls: "b-flat" },
+    { name: "荣正", p1: "0%", p1n: "0/1", p2: "0%", p2n: "0/1", p3: "—", p3n: "0/0", p4: "—", p4n: "0/0", p5: "—", p5n: "0/0", p6: "—", p6n: "0/0", all: "0%", alln: "0/1", done: "0%", donen: "0 单", r: "S", rc: "r-s", delta: "0pt", dcls: "b-flat" }
+  ];
+
+  var prevTotal = {
+    p1: "5.28%", p1n: "89/1686", p2: "3.59%", p2n: "42/1171", p3: "2.21%", p3n: "14/634",
+    p4: "1.42%", p4n: "4/282", p5: "1.19%", p5n: "1/84", p6: "—", p6n: "0/0",
+    all: "8.90%", alln: "150/1686", done: "5.58%", donen: "94/1686", delta: "+0.40pt", dcls: "b-down"
+  };
+
+  var curTotal = {
+    p1: "5.70%", p1n: "97/1703", p1v: "+0.42", p1d: "up",
+    p2: "4.03%", p2n: "48/1191", p2v: "+0.44", p2d: "up",
+    p3: "2.04%", p3n: "14/686", p3v: "-0.17", p3d: "down",
+    p4: "1.42%", p4n: "5/351", p4v: "0", p4d: "flat",
+    p5: "0%", p5n: "0/107", p5v: "-1.19", p5d: "down",
+    p6: "—", p6n: "0/0", p6v: "", p6d: "—",
+    all: "9.63%", alln: "164/1703", done: "6.11%", donen: "104/1703", delta: "+0.73pt", dcls: "b-down"
+  };
+
+  var due = [
+    { name: "即科", cur: { p1: "4.79%", p1n: "31/647", p1v: "+0.02", p1d: "up", p2: "4.97%", p2n: "26/523", p2v: "+0.81", p2d: "up", p3: "1.95%", p3n: "6/308", p3v: "-0.78", p3d: "down", p4: "1.79%", p4n: "3/168", p4v: "+0.27", p4d: "up", p5: "0%", p5n: "0/27", p5v: "0", p5d: "flat", p6: "—", p6n: "0/0", p6v: "", p6d: "—", all: "10.20%", alln: "66/647", done: "4.48%", donen: "29 单", r: "B", rc: "r-b", delta: "+0.50pt", dcls: "b-down" }, warn: false, st: "一二期账单补登 · 整体逾期率回升0.50pt" },
+    { name: "苏州", cur: { p1: "5.97%", p1n: "28/469", p1v: "+0.90", p1d: "up", p2: "4.04%", p2n: "11/272", p2v: "-0.10", p2d: "down", p3: "2.86%", p3n: "4/140", p3v: "+1.27", p3d: "up", p4: "2.78%", p4n: "2/72", p4v: "-0.67", p4d: "down", p5: "0%", p5n: "0/32", p5v: "new", p5d: "new", p6: "—", p6n: "0/0", p6v: "", p6d: "—", all: "9.59%", alln: "45/469", done: "5.33%", donen: "25 单", r: "B", rc: "r-b", delta: "+1.22pt", dcls: "b-down" }, warn: false, st: "一三期坏账增加 · 整体逾期率回升1.22pt" },
+    { name: "薛浩", cur: { p1: "7.69%", p1n: "16/208", p1v: "+0.89", p1d: "up", p2: "4.31%", p2n: "5/116", p2v: "+0.92", p2d: "up", p3: "1.85%", p3n: "1/54", p3v: "-0.19", p3d: "down", p4: "0%", p4n: "0/15", p4v: "0", p4d: "flat", p5: "—", p5n: "0/0", p5v: "", p5d: "—", p6: "—", p6n: "0/0", p6v: "", p6d: "—", all: "10.58%", alln: "22/208", done: "2.88%", donen: "6 单", r: "C", rc: "r-c", delta: "+1.36pt", dcls: "b-down" }, warn: true, st: "一二期坏账增加 · 整体逾期率回升1.36pt" },
+    { name: "山东监管（闫虎）", cur: { p1: "7.84%", p1n: "12/153", p1v: "-0.05", p1d: "down", p2: "0%", p2n: "0/100", p2v: "0", p2d: "flat", p3: "0%", p3n: "0/62", p3v: "0", p3d: "flat", p4: "0%", p4n: "0/23", p4v: "0", p4d: "flat", p5: "—", p5n: "0/0", p5v: "", p5d: "—", p6: "—", p6n: "0/0", p6v: "", p6d: "—", all: "7.84%", alln: "12/153", done: "7.19%", donen: "11 单", r: "B", rc: "r-b", delta: "-0.05pt", dcls: "b-up" }, warn: false, st: "坏账略降 · 整体逾期率微降0.05pt" },
+    { name: "优品", cur: { p1: "7.14%", p1n: "1/14", p1v: "0", p1d: "flat", p2: "7.69%", p2n: "1/13", p2v: "0", p2d: "flat", p3: "8.33%", p3n: "1/12", p3v: "0", p3d: "flat", p4: "0%", p4n: "0/10", p4v: "0", p4d: "flat", p5: "0%", p5n: "0/9", p5v: "0", p5d: "flat", p6: "—", p6n: "0/0", p6v: "", p6d: "—", all: "21.43%", alln: "3/14", done: "7.14%", donen: "1 单", r: "B", rc: "r-b", delta: "0pt", dcls: "b-flat" }, warn: true, st: "数据沿用上周 · 破红线持平" },
+    { name: "李泽钰", cur: { p1: "0%", p1n: "0/6", p1v: "new", p1d: "new", p2: "0%", p2n: "0/4", p2v: "new", p2d: "new", p3: "0%", p3n: "0/2", p3v: "new", p3d: "new", p4: "—", p4n: "0/0", p4v: "", p4d: "—", p5: "—", p5n: "0/0", p5v: "", p5d: "—", p6: "—", p6n: "0/0", p6v: "", p6d: "—", all: "0%", alln: "0/6", done: "0%", donen: "0 单", r: "S", rc: "r-s", delta: "新", dcls: "b-new" }, warn: false, st: "本周新增渠道 · 零坏账" },
+    { name: "环龙（上海监管）", cur: { p1: "5.79%", p1n: "7/121", p1v: "+0.75", p1d: "up", p2: "4.08%", p2n: "4/98", p2v: "0", p2d: "flat", p3: "2.82%", p3n: "2/71", p3v: "-0.17", p3d: "down", p4: "0%", p4n: "0/57", p4v: "0", p4d: "flat", p5: "0%", p5n: "0/39", p5v: "-2.94", p5d: "down", p6: "—", p6n: "0/0", p6v: "", p6d: "—", all: "10.74%", alln: "13/121", done: "22.31%", donen: "27 单", r: "B", rc: "r-b", delta: "+0.67pt", dcls: "b-down" }, warn: true, st: "一期坏账增加 · 整体逾期率回升0.67pt" },
+    { name: "刘星", cur: { p1: "0%", p1n: "0/13", p1v: "0", p1d: "flat", p2: "0%", p2n: "0/12", p2v: "0", p2d: "flat", p3: "0%", p3n: "0/3", p3v: "0", p3d: "flat", p4: "—", p4n: "0/0", p4v: "", p4d: "—", p5: "—", p5n: "0/0", p5v: "", p5d: "—", p6: "—", p6n: "0/0", p6v: "", p6d: "—", all: "0%", alln: "0/13", done: "7.69%", donen: "1 单", r: "S", rc: "r-s", delta: "0pt", dcls: "b-flat" }, warn: false, st: "零坏账 · 放量至13单" },
+    { name: "阿诺", cur: { p1: "0%", p1n: "0/9", p1v: "0", p1d: "flat", p2: "0%", p2n: "0/5", p2v: "0", p2d: "flat", p3: "0%", p3n: "0/1", p3v: "new", p3d: "new", p4: "—", p4n: "0/0", p4v: "", p4d: "—", p5: "—", p5n: "0/0", p5v: "", p5d: "—", p6: "—", p6n: "0/0", p6v: "", p6d: "—", all: "0%", alln: "0/9", done: "0%", donen: "0 单", r: "S", rc: "r-s", delta: "0pt", dcls: "b-flat" }, warn: false, st: "零坏账 · 账单9单" },
+    { name: "骁东", cur: { p1: "0%", p1n: "0/5", p1v: "new", p1d: "new", p2: "—", p2n: "0/0", p2v: "", p2d: "—", p3: "—", p3n: "0/0", p3v: "", p3d: "—", p4: "—", p4n: "0/0", p4v: "", p4d: "—", p5: "—", p5n: "0/0", p5v: "", p5d: "—", p6: "—", p6n: "0/0", p6v: "", p6d: "—", all: "0%", alln: "0/5", done: "20.00%", donen: "1 单", r: "S", rc: "r-s", delta: "新", dcls: "b-new" }, warn: false, st: "本周新增渠道 · 零坏账" },
+    { name: "楷航", cur: { p1: "0%", p1n: "0/3", p1v: "0", p1d: "flat", p2: "0%", p2n: "0/1", p2v: "0", p2d: "flat", p3: "—", p3n: "0/0", p3v: "", p3d: "—", p4: "—", p4n: "0/0", p4v: "", p4d: "—", p5: "—", p5n: "0/0", p5v: "", p5d: "—", p6: "—", p6n: "0/0", p6v: "", p6d: "—", all: "0%", alln: "0/3", done: "0%", donen: "0 单", r: "S", rc: "r-s", delta: "0pt", dcls: "b-flat" }, warn: false, st: "零坏账 · 保持3单" },
+    { name: "荣正", cur: { p1: "0%", p1n: "0/1", p1v: "0", p1d: "flat", p2: "0%", p2n: "0/1", p2v: "0", p2d: "flat", p3: "—", p3n: "0/0", p3v: "", p3d: "—", p4: "—", p4n: "0/0", p4v: "", p4d: "—", p5: "—", p5n: "0/0", p5v: "", p5d: "—", p6: "—", p6n: "0/0", p6v: "", p6d: "—", all: "0%", alln: "0/1", done: "0%", donen: "0 单", r: "S", rc: "r-s", delta: "0pt", dcls: "b-flat" }, warn: false, st: "零坏账 · 存量1单" },
+    { name: "商丘李总", cur: { p1: "3.70%", p1n: "2/54", p1v: "+0.13", p1d: "up", p2: "2.17%", p2n: "1/46", p2v: "+2.17", p2d: "up", p3: "0%", p3n: "0/33", p3v: "0", p3d: "flat", p4: "0%", p4n: "0/6", p4v: "0", p4d: "flat", p5: "—", p5n: "0/0", p5v: "", p5d: "—", p6: "—", p6n: "0/0", p6v: "", p6d: "—", all: "5.56%", alln: "3/54", done: "5.56%", donen: "3 单", r: "B", rc: "r-b", delta: "+1.99pt", dcls: "b-down" }, warn: false, st: "二期新增坏账 · 整体逾期率回升1.99pt" }
+  ];
+
+  var flatCur = due.map(function (c) { return Object.assign({}, c.cur, { name: c.name, warn: c.warn, st: c.st }); });
+  var flatPrev = prevDue.map(function (c) { return Object.assign({}, c); });
+
+  var weeks = [
+    { wk: "11.06", range: "10.31–11.06", total: { p1: "6.74%", p1n: "81/1201", p2: "3.17%", p2n: "22/693", p3: "2.45%", p3n: "7/286", p4: "1.85%", p4n: "1/54", p5: "0%", p5n: "0/20", p6: "—", p6n: "0/0", all: "9.24%", alln: "111/1201", done: "3.91%", donen: "47/1201" }, due: [
+      { name: "即科", p1: "6.55%", p1n: "34/519", p2: "4.25%", p2n: "13/306", p3: "3.42%", p3n: "5/146", p4: "0%", p4n: "0/16", p5: "—", p5n: "0/0", p6: "—", p6n: "0/0", all: "10.02%", alln: "52/519", done: "3.28%", donen: "17 单", r: "B", rc: "r-b" },
+      { name: "苏州", p1: "5.68%", p1n: "15/264", p2: "3.23%", p2n: "5/155", p3: "1.61%", p3n: "1/62", p4: "0%", p4n: "0/47", p5: "—", p5n: "0/0", p6: "—", p6n: "0/0", all: "7.95%", alln: "21/264", done: "3.79%", donen: "10 单", r: "B", rc: "r-b" },
+      { name: "薛浩", p1: "10.83%", p1n: "13/120", p2: "2.00%", p2n: "1/50", p3: "0%", p3n: "0/11", p4: "—", p4n: "0/0", p5: "—", p5n: "0/0", p6: "—", p6n: "0/0", all: "11.67%", alln: "14/120", done: "1.67%", donen: "2 单", r: "C", rc: "r-c" },
+      { name: "山东监管（闫虎）", p1: "8.18%", p1n: "9/110", p2: "0%", p2n: "0/63", p3: "0%", p3n: "0/7", p4: "—", p4n: "0/0", p5: "—", p5n: "0/0", p6: "—", p6n: "0/0", all: "8.18%", alln: "9/110", done: "0.91%", donen: "1 单", r: "C", rc: "r-c" },
+      { name: "优品", p1: "7.14%", p1n: "1/14", p2: "0%", p2n: "0/13", p3: "8.33%", p3n: "1/12", p4: "11.11%", p4n: "1/9", p5: "0%", p5n: "0/6", p6: "—", p6n: "0/0", all: "21.43%", alln: "3/14", done: "7.14%", donen: "1 单", r: "B", rc: "r-b" },
+      { name: "商丘李总", p1: "3.77%", p1n: "2/53", p2: "0%", p2n: "0/26", p3: "—", p3n: "0/0", p4: "—", p4n: "0/0", p5: "—", p5n: "0/0", p6: "—", p6n: "0/0", all: "3.77%", alln: "2/53", done: "1.89%", donen: "1 单", r: "A", rc: "r-a" },
+      { name: "环龙（上海监管）", p1: "6.67%", p1n: "7/105", p2: "3.85%", p2n: "3/78", p3: "0%", p3n: "0/48", p4: "0%", p4n: "0/29", p5: "0%", p5n: "0/14", p6: "—", p6n: "0/0", all: "9.52%", alln: "10/105", done: "13.33%", donen: "14 单", r: "B", rc: "r-b" },
+      { name: "刘星", p1: "0%", p1n: "0/11", p2: "0%", p2n: "0/2", p3: "—", p3n: "0/0", p4: "—", p4n: "0/0", p5: "—", p5n: "0/0", p6: "—", p6n: "0/0", all: "0%", alln: "0/11", done: "9.09%", donen: "1 单", r: "S", rc: "r-s" },
+      { name: "阿诺", p1: "0%", p1n: "0/3", p2: "—", p2n: "0/0", p3: "—", p3n: "0/0", p4: "—", p4n: "0/0", p5: "—", p5n: "0/0", p6: "—", p6n: "0/0", all: "0%", alln: "0/3", done: "0%", donen: "0 单", r: "S", rc: "r-s" },
+      { name: "楷航", p1: "0%", p1n: "0/1", p2: "—", p2n: "0/0", p3: "—", p3n: "0/0", p4: "—", p4n: "0/0", p5: "—", p5n: "0/0", p6: "—", p6n: "0/0", all: "0%", alln: "0/1", done: "0%", donen: "0 单", r: "S", rc: "r-s" },
+      { name: "荣正", p1: "0%", p1n: "0/1", p2: "—", p2n: "0/0", p3: "—", p3n: "0/0", p4: "—", p4n: "0/0", p5: "—", p5n: "0/0", p6: "—", p6n: "0/0", all: "0%", alln: "0/1", done: "0%", donen: "0 单", r: "S", rc: "r-s" }
+    ] },
+    { wk: "11.13", range: "11.07–11.13", total: { p1: "6.32%", p1n: "80/1266", p2: "3.71%", p2n: "29/782", p3: "2.11%", p3n: "7/331", p4: "0%", p4n: "0/118", p5: "0%", p5n: "0/16", p6: "—", p6n: "0/0", all: "9.16%", alln: "116/1266", done: "4.42%", donen: "56/1266", delta: "-0.08pt" }, due: [
+      { name: "即科", p1: "6.17%", p1n: "33/535", p2: "5.28%", p2n: "18/341", p3: "3.09%", p3n: "5/162", p4: "0%", p4n: "0/64", p5: "—", p5n: "0/0", p6: "—", p6n: "0/0", all: "10.47%", alln: "56/535", done: "3.74%", donen: "20 单", r: "B", rc: "r-b", delta: "+0.45pt" },
+      { name: "苏州", p1: "5.52%", p1n: "16/290", p2: "1.82%", p2n: "3/165", p3: "0%", p3n: "0/65", p4: "0%", p4n: "0/16", p5: "—", p5n: "0/0", p6: "—", p6n: "0/0", all: "6.55%", alln: "19/290", done: "4.48%", donen: "13 单", r: "B", rc: "r-b", delta: "-1.40pt" },
+      { name: "薛浩", p1: "10.00%", p1n: "13/130", p2: "4.48%", p2n: "3/67", p3: "0%", p3n: "0/17", p4: "—", p4n: "0/0", p5: "—", p5n: "0/0", p6: "—", p6n: "0/0", all: "12.31%", alln: "16/130", done: "2.31%", donen: "3 单", r: "C", rc: "r-c", delta: "+0.64pt" },
+      { name: "山东监管（闫虎）", p1: "7.96%", p1n: "9/113", p2: "1.37%", p2n: "1/73", p3: "0%", p3n: "0/18", p4: "—", p4n: "0/0", p5: "—", p5n: "0/0", p6: "—", p6n: "0/0", all: "8.85%", alln: "10/113", done: "1.77%", donen: "2 单", r: "B", rc: "r-b", delta: "+0.67pt" },
+      { name: "优品", p1: "7.14%", p1n: "1/14", p2: "0%", p2n: "0/13", p3: "16.67%", p3n: "2/12", p4: "0%", p4n: "0/5", p5: "0%", p5n: "0/1", p6: "—", p6n: "0/0", all: "21.43%", alln: "3/14", done: "7.14%", donen: "1 单", r: "B", rc: "r-b", delta: "0pt" },
+      { name: "商丘李总", p1: "3.64%", p1n: "2/55", p2: "0%", p2n: "0/37", p3: "0%", p3n: "0/2", p4: "—", p4n: "0/0", p5: "—", p5n: "0/0", p6: "—", p6n: "0/0", all: "3.64%", alln: "2/55", done: "1.82%", donen: "1 单", r: "A", rc: "r-a", delta: "-0.13pt" },
+      { name: "环龙（上海监管）", p1: "5.50%", p1n: "6/109", p2: "4.88%", p2n: "4/82", p3: "0%", p3n: "0/55", p4: "0%", p4n: "0/33", p5: "0%", p5n: "0/15", p6: "—", p6n: "0/0", all: "9.17%", alln: "10/109", done: "13.76%", donen: "15 单", r: "B", rc: "r-b", delta: "-0.35pt" },
+      { name: "刘星", p1: "0%", p1n: "0/12", p2: "0%", p2n: "0/4", p3: "—", p3n: "0/0", p4: "—", p4n: "0/0", p5: "—", p5n: "0/0", p6: "—", p6n: "0/0", all: "0%", alln: "0/12", done: "8.33%", donen: "1 单", r: "S", rc: "r-s", delta: "持平" },
+      { name: "阿诺", p1: "0%", p1n: "0/6", p2: "—", p2n: "0/0", p3: "—", p3n: "0/0", p4: "—", p4n: "0/0", p5: "—", p5n: "0/0", p6: "—", p6n: "0/0", all: "0%", alln: "0/6", done: "0%", donen: "0 单", r: "S", rc: "r-s", delta: "持平" },
+      { name: "楷航", p1: "0%", p1n: "0/1", p2: "—", p2n: "0/0", p3: "—", p3n: "0/0", p4: "—", p4n: "0/0", p5: "—", p5n: "0/0", p6: "—", p6n: "0/0", all: "0%", alln: "0/1", done: "0%", donen: "0 单", r: "S", rc: "r-s", delta: "持平" },
+      { name: "荣正", p1: "0%", p1n: "0/1", p2: "—", p2n: "0/0", p3: "—", p3n: "0/0", p4: "—", p4n: "0/0", p5: "—", p5n: "0/0", p6: "—", p6n: "0/0", all: "0%", alln: "0/1", done: "0%", donen: "0 单", r: "S", rc: "r-s", delta: "持平" }
+    ] },
+    { wk: "11.20", range: "11.14–11.20", total: { p1: "5.88%", p1n: "80/1360", p2: "3.42%", p2n: "31/907", p3: "2.49%", p3n: "11/441", p4: "0%", p4n: "0/160", p5: "0%", p5n: "0/64", p6: "—", p6n: "0/0", all: "8.97%", alln: "122/1360", done: "4.63%", donen: "63/1360", delta: "-0.19pt" }, due: [
+      { name: "即科", p1: "5.68%", p1n: "32/563", p2: "4.19%", p2n: "17/406", p3: "3.61%", p3n: "7/194", p4: "0%", p4n: "0/85", p5: "0%", p5n: "0/25", p6: "—", p6n: "0/0", all: "9.95%", alln: "56/563", done: "3.73%", donen: "21 单", r: "B", rc: "r-b", delta: "-0.52pt" },
+      { name: "苏州", p1: "5.31%", p1n: "17/320", p2: "2.60%", p2n: "5/192", p3: "0.93%", p3n: "1/108", p4: "0%", p4n: "0/21", p5: "0%", p5n: "0/17", p6: "—", p6n: "0/0", all: "7.19%", alln: "23/320", done: "4.38%", donen: "14 单", r: "B", rc: "r-b", delta: "+0.64pt" },
+      { name: "薛浩", p1: "7.95%", p1n: "12/151", p2: "5.33%", p2n: "4/75", p3: "0%", p3n: "0/22", p4: "0%", p4n: "0/5", p5: "—", p5n: "0/0", p6: "—", p6n: "0/0", all: "10.60%", alln: "16/151", done: "2.65%", donen: "4 单", r: "C", rc: "r-c", delta: "-1.71pt" },
+      { name: "山东监管（闫虎）", p1: "8.00%", p1n: "10/125", p2: "1.27%", p2n: "1/79", p3: "0%", p3n: "0/26", p4: "—", p4n: "0/0", p5: "—", p5n: "0/0", p6: "—", p6n: "0/0", all: "8.80%", alln: "11/125", done: "2.40%", donen: "3 单", r: "B", rc: "r-b", delta: "-0.05pt" },
+      { name: "优品", p1: "7.14%", p1n: "1/14", p2: "0%", p2n: "0/13", p3: "15.38%", p3n: "2/13", p4: "0%", p4n: "0/10", p5: "0%", p5n: "0/2", p6: "—", p6n: "0/0", all: "21.43%", alln: "3/14", done: "7.14%", donen: "1 单", r: "B", rc: "r-b", delta: "0pt" },
+      { name: "商丘李总", p1: "3.64%", p1n: "2/55", p2: "0%", p2n: "0/44", p3: "0%", p3n: "0/9", p4: "0%", p4n: "0/2", p5: "—", p5n: "0/0", p6: "—", p6n: "0/0", all: "3.64%", alln: "2/55", done: "1.82%", donen: "1 单", r: "A", rc: "r-a", delta: "0pt" },
+      { name: "环龙（上海监管）", p1: "5.45%", p1n: "6/110", p2: "4.60%", p2n: "4/87", p3: "1.45%", p3n: "1/69", p4: "0%", p4n: "0/37", p5: "0%", p5n: "0/20", p6: "—", p6n: "0/0", all: "10.00%", alln: "11/110", done: "16.36%", donen: "18 单", r: "B", rc: "r-b", delta: "+0.83pt" },
+      { name: "刘星", p1: "0%", p1n: "0/12", p2: "0%", p2n: "0/9", p3: "—", p3n: "0/0", p4: "—", p4n: "0/0", p5: "—", p5n: "0/0", p6: "—", p6n: "0/0", all: "0%", alln: "0/12", done: "8.33%", donen: "1 单", r: "S", rc: "r-s", delta: "0pt" },
+      { name: "阿诺", p1: "0%", p1n: "0/8", p2: "0%", p2n: "0/2", p3: "—", p3n: "0/0", p4: "—", p4n: "0/0", p5: "—", p5n: "0/0", p6: "—", p6n: "0/0", all: "0%", alln: "0/8", done: "0%", donen: "0 单", r: "S", rc: "r-s", delta: "0pt" },
+      { name: "楷航", p1: "0%", p1n: "0/1", p2: "—", p2n: "0/0", p3: "—", p3n: "0/0", p4: "—", p4n: "0/0", p5: "—", p5n: "0/0", p6: "—", p6n: "0/0", all: "0%", alln: "0/1", done: "0%", donen: "0 单", r: "S", rc: "r-s", delta: "0pt" },
+      { name: "荣正", p1: "0%", p1n: "0/1", p2: "—", p2n: "0/0", p3: "—", p3n: "0/0", p4: "—", p4n: "0/0", p5: "—", p5n: "0/0", p6: "—", p6n: "0/0", all: "0%", alln: "0/1", done: "0%", donen: "0 单", r: "S", rc: "r-s", delta: "0pt" }
+    ] },
+    { wk: "11.27", range: "11.21–11.27", total: { p1: "5.49%", p1n: "82/1494", p2: "3.35%", p2n: "35/1044", p3: "1.58%", p3n: "8/507", p4: "0.94%", p4n: "2/213", p5: "0%", p5n: "0/84", p6: "0%", p6n: "0/5", all: "8.50%", alln: "127/1494", done: "4.95%", donen: "74/1494", delta: "-0.47pt", dcls: "b-up" }, due: [
+      { name: "即科", p1: "4.69%", p1n: "28/597", p2: "3.62%", p2n: "17/469", p3: "2.15%", p3n: "5/233", p4: "0.93%", p4n: "1/108", p5: "0%", p5n: "0/28", p6: "—", p6n: "0/0", all: "8.54%", alln: "51/597", done: "3.85%", donen: "23 单", r: "B", rc: "r-b", delta: "-1.41pt", dcls: "b-up" },
+      { name: "苏州", p1: "5.41%", p1n: "21/388", p2: "2.98%", p2n: "7/235", p3: "1.60%", p3n: "2/125", p4: "0%", p4n: "0/35", p5: "0%", p5n: "0/20", p6: "—", p6n: "0/0", all: "7.73%", alln: "30/388", done: "4.38%", donen: "17 单", r: "B", rc: "r-b", delta: "+0.54pt", dcls: "b-down" },
+      { name: "薛浩", p1: "6.43%", p1n: "11/171", p2: "5.56%", p2n: "5/90", p3: "0%", p3n: "0/24", p4: "0%", p4n: "0/8", p5: "—", p5n: "0/0", p6: "—", p6n: "0/0", all: "9.36%", alln: "16/171", done: "2.34%", donen: "4 单", r: "C", rc: "r-c", delta: "-1.24pt", dcls: "b-up" },
+      { name: "山东监管（闫虎）", p1: "9.23%", p1n: "12/130", p2: "1.20%", p2n: "1/83", p3: "0%", p3n: "0/39", p4: "0%", p4n: "0/9", p5: "—", p5n: "0/0", p6: "—", p6n: "0/0", all: "10.00%", alln: "13/130", done: "3.85%", donen: "5 单", r: "B", rc: "r-b", delta: "+1.20pt", dcls: "b-down" },
+      { name: "优品", p1: "7.14%", p1n: "1/14", p2: "0%", p2n: "0/13", p3: "7.69%", p3n: "1/13", p4: "9.09%", p4n: "1/11", p5: "0%", p5n: "0/7", p6: "0%", p6n: "0/5", all: "21.43%", alln: "3/14", done: "7.14%", donen: "1 单", r: "B", rc: "r-b", delta: "0pt", dcls: "b-flat" },
+      { name: "商丘李总", p1: "3.64%", p1n: "2/55", p2: "0%", p2n: "0/47", p3: "—", p3n: "0/0", p4: "—", p4n: "0/0", p5: "—", p5n: "0/0", p6: "—", p6n: "0/0", all: "3.64%", alln: "2/55", done: "1.82%", donen: "1 单", r: "A", rc: "r-a", delta: "0pt", dcls: "b-flat" },
+      { name: "环龙（上海监管）", p1: "6.14%", p1n: "7/114", p2: "5.38%", p2n: "5/93", p3: "0%", p3n: "0/73", p4: "0%", p4n: "0/42", p5: "0%", p5n: "0/29", p6: "—", p6n: "0/0", all: "10.53%", alln: "12/114", done: "19.30%", donen: "22 单", r: "B", rc: "r-b", delta: "+0.53pt", dcls: "b-down" },
+      { name: "刘星", p1: "0%", p1n: "0/13", p2: "0%", p2n: "0/11", p3: "—", p3n: "0/0", p4: "—", p4n: "0/0", p5: "—", p5n: "0/0", p6: "—", p6n: "0/0", all: "0%", alln: "0/13", done: "7.69%", donen: "1 单", r: "S", rc: "r-s", delta: "0pt", dcls: "b-flat" },
+      { name: "阿诺", p1: "0%", p1n: "0/8", p2: "0%", p2n: "0/2", p3: "—", p3n: "0/0", p4: "—", p4n: "0/0", p5: "—", p5n: "0/0", p6: "—", p6n: "0/0", all: "0%", alln: "0/8", done: "0%", donen: "0 单", r: "S", rc: "r-s", delta: "0pt", dcls: "b-flat" },
+      { name: "楷航", p1: "0%", p1n: "0/3", p2: "—", p2n: "0/0", p3: "—", p3n: "0/0", p4: "—", p4n: "0/0", p5: "—", p5n: "0/0", p6: "—", p6n: "0/0", all: "0%", alln: "0/3", done: "0%", donen: "0 单", r: "S", rc: "r-s", delta: "0pt", dcls: "b-flat" },
+      { name: "荣正", p1: "0%", p1n: "0/1", p2: "0%", p2n: "0/1", p3: "—", p3n: "0/0", p4: "—", p4n: "0/0", p5: "—", p5n: "0/0", p6: "—", p6n: "0/0", all: "0%", alln: "0/1", done: "0%", donen: "0 单", r: "S", rc: "r-s", delta: "0pt", dcls: "b-flat" }
+    ] },
+    { wk: "12.04", range: "11.28–12.04", total: prevTotal, due: flatPrev },
+    { wk: "12.11", range: "12.05–12.11", total: curTotal, due: flatCur }
+  ];
+
+  // ==================== 状态与工具函数（默认启用严格一期坏账率评级） ====================
+  var state = {
+    activeTab: "ship",
+    shipFilter: "all",
+    shipSort: "v",
+    trendGroup: "main",
+    periodKey: "p1",
+    channelKey: "即科",
+    hiddenSeries: {},
+    showLabels: true,
+    showWarnLine: true,
+    dueFilter: "all",
+    dueSort: "default",
+    dueSearch: "",
+    strictRating: true,
+    archAllOpen: false,
+    presentMode: false,
+    theme: "light"
+  };
+
+  function pct(s) {
+    if (!s || s === "—") return null;
+    var n = parseFloat(String(s).replace("%", ""));
+    return isNaN(n) ? null : n;
+  }
+  function splitN(n) {
+    if (!n || n === "0/0" || n.indexOf("/") === -1) return [0, 0];
+    var a = String(n).split("/");
+    return [parseInt(a[0], 10) || 0, parseInt(a[1], 10) || 0];
+  }
+  function m2Count(obj) {
+    return splitN(obj.p4n)[0] + splitN(obj.p5n)[0] + splitN(obj.p6n)[0];
+  }
+  function calcStrictRating(p1Str) {
+    var v = pct(p1Str);
+    if (v == null || v < 3) return { r: "S", rc: "r-s" };
+    if (v < 5) return { r: "A", rc: "r-a" };
+    if (v < 8) return { r: "B", rc: "r-b" };
+    if (v < 12) return { r: "C", rc: "r-c" };
+    return { r: "D", rc: "r-d" };
+  }
+  function getRatingObj(item) {
+    return state.strictRating ? calcStrictRating(item.p1) : { r: item.r, rc: item.rc };
+  }
+  function typeBadgeHtml(t) {
+    if (!t) return "";
+    var cls = t === "驻点" ? "type-station" : "type-person";
+    return '<span class="type-tag ' + cls + '">' + t + '</span>';
+  }
+  function parseDeltaPt(s) {
+    if (!s || s === "新" || s === "持平") return 0;
+    var v = parseFloat(String(s).replace("pt", "").replace("+", ""));
+    return isNaN(v) ? 0 : v;
+  }
+  var toastTimer = null;
+  function showToast(msg) {
+    var box = document.getElementById("toastBox");
+    box.textContent = msg;
+    box.classList.add("show");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { box.classList.remove("show"); }, 2500);
+  }
+
+  var dueMap = {};
+  due.forEach(function (d, idx) { d._idx = idx; dueMap[d.name] = d; });
+  var prevDueMap = {};
+  prevDue.forEach(function (p) { prevDueMap[p.name] = p; });
+  var shipMap = {};
+  DASHBOARD_DATA.ship.forEach(function (s, idx) { s._idx = idx; shipMap[s.name] = s; });
+
+  // ==================== 1. 顶部与季度目标自动核算 ====================
+  function renderHeaderAndKpis() {
+    var m = DASHBOARD_DATA.meta;
+    var curShip = DASHBOARD_DATA.ship.reduce(function (a, c) { return a + c.v; }, 0);
+    var prevShip = DASHBOARD_DATA.ship.reduce(function (a, c) { return a + c.prev; }, 0);
+    var payingUnits = DASHBOARD_DATA.ship.reduce(function (a, c) { return a + c.pay; }, 0);
+    var paidUnits = curShip - payingUnits;
+    var shipDelta = curShip - prevShip;
+
+    var curDaily = (curShip / m.shipDaysElapsed).toFixed(1);
+    var novDaily = (m.novFinalUnits / m.novDays).toFixed(1);
+    var qDone = m.novFinalUnits + curShip;
+    var qRemain = Math.max(0, m.quarterTarget - qDone);
+    var qRate = (qDone / m.quarterTarget * 100);
+    var novShareQ = (m.novFinalUnits / m.quarterTarget * 100);
+    var decShareQ = (curShip / m.quarterTarget * 100);
+    var timeRate = (m.quarterElapsedDays / m.quarterTotalDays * 100);
+    var expectedUnits = Math.round(m.quarterTarget * m.quarterElapsedDays / m.quarterTotalDays);
+    var lagPt = (qRate - timeRate).toFixed(1);
+    var remainDays = Math.max(1, m.quarterTotalDays - m.quarterElapsedDays);
+    var neededDaily = (qRemain / remainDays).toFixed(1);
+    var curM2 = m2Count(curTotal);
+
+    document.getElementById("hdrTitle").textContent = m.title;
+    document.getElementById("hdrMeta").innerHTML =
+      '<span class="meta-chip num">逾期截至 <strong>' + m.dueDate + '</strong></span>' +
+      '<span class="meta-chip num">对比基期 ' + m.prevDueDate + '</span>' +
+      '<span class="meta-chip num">发货区间 ' + m.shipRange + '</span>' +
+      '<span class="meta-chip num">连续归档 ' + weeks.length + ' 周</span>';
+
+    var paidPct = (paidUnits / curShip * 100).toFixed(1);
+    var payPct = (payingUnits / curShip * 100).toFixed(1);
+
+    var kpiHtml =
+      '<div class="kpi" style="--kpi-accent: linear-gradient(90deg, #2563eb, #0ea5e9);">' +
+        '<div class="kpi-top"><span class="l">12月发货（' + m.shipRange + '）</span><span class="kpi-chip chip-good">+' + shipDelta + ' 台/周</span></div>' +
+        '<div class="v num">' + curShip + '<small>台</small></div>' +
+        '<div class="s num"><span>日均 <strong>' + curDaily + '</strong> 台</span><span>· 待付 ' + payingUnits + ' 台</span></div>' +
+        '<div class="kpi-meter"><i style="width:' + paidPct + '%;background:var(--blue);"></i><i style="width:' + payPct + '%;background:var(--orange);"></i></div>' +
+      '</div>' +
+      '<div class="kpi" style="--kpi-accent: linear-gradient(90deg, #4f46e5, #6366f1);">' +
+        '<div class="kpi-top"><span class="l">11月发货（最终收官）</span><span class="kpi-chip chip-info">基准月</span></div>' +
+        '<div class="v num">' + m.novFinalUnits + '<small>台</small></div>' +
+        '<div class="s num"><span>日均 ' + novDaily + ' 台</span><span class="tone-good">· 12月提速 +' + ((curDaily / novDaily - 1) * 100).toFixed(0) + '%</span></div>' +
+        '<div class="kpi-meter"><i style="width:100%;background:var(--indigo);opacity:0.75;"></i></div>' +
+      '</div>' +
+      '<div class="kpi" style="--kpi-accent: linear-gradient(90deg, #d97706, #f59e0b);">' +
+        '<div class="kpi-top"><span class="l">季度完成率（' + qDone + '/' + m.quarterTarget + '）</span><span class="kpi-chip chip-warn">' + lagPt + 'pt</span></div>' +
+        '<div class="v num">' + qRate.toFixed(1) + '<small>%</small></div>' +
+        '<div class="s num"><span>时间进度 ' + timeRate.toFixed(1) + '%</span><span class="tone-warn">· 差 ' + (expectedUnits - qDone) + ' 台</span></div>' +
+        '<div class="kpi-meter"><i style="width:' + qRate.toFixed(1) + '%;background:var(--orange);"></i></div>' +
+      '</div>' +
+      '<div class="kpi" style="--kpi-accent: linear-gradient(90deg, #e11d48, #f43f5e);">' +
+        '<div class="kpi-top"><span class="l">账单逾期率（' + curTotal.alln + '）</span><span class="kpi-chip chip-bad">↑' + curTotal.delta.replace("+", "") + '</span></div>' +
+        '<div class="v num tone-bad">' + curTotal.all.replace("%", "") + '<small>%</small></div>' +
+        '<div class="s num"><span class="tone-bad">连续两周回升</span><span>· 上周 ' + prevTotal.all + '</span></div>' +
+        '<div class="kpi-meter"><i style="width:' + Math.min(100, pct(curTotal.all) * 5).toFixed(1) + '%;background:var(--red);"></i></div>' +
+      '</div>' +
+      '<div class="kpi" style="--kpi-accent: linear-gradient(90deg, #ea580c, #f59e0b);">' +
+        '<div class="kpi-top"><span class="l">M2+ 坏账（四期及以上）</span><span class="kpi-chip chip-warn">重点监控</span></div>' +
+        '<div class="v num tone-warn">' + curM2 + '<small>笔</small></div>' +
+        '<div class="s num"><span class="tone-warn">即科 3 笔 · 苏州 2 笔</span><span>· 五期清零</span></div>' +
+        '<div class="kpi-meter"><i style="width:60%;background:var(--red);"></i><i style="width:40%;background:var(--orange);"></i></div>' +
+      '</div>';
+    document.getElementById("kpiGrid").innerHTML = kpiHtml;
+
+    // Quarter Segmented Track
+    document.getElementById("qDayNote").textContent =
+      "已过 " + m.quarterElapsedDays + "/" + m.quarterTotalDays + " 天 · 剩余 " + remainDays + " 天";
+    document.getElementById("qPaceBox").textContent =
+      "达标追赶配速：剩余需日均 " + neededDaily + " 台/天（当前12月 " + curDaily + " 台/天）";
+    document.getElementById("qFillNov").style.width = novShareQ.toFixed(2) + "%";
+    document.getElementById("qFillBar").style.width = decShareQ.toFixed(2) + "%";
+    document.getElementById("qTimeMarker").style.left = Math.min(100, timeRate).toFixed(1) + "%";
+    document.getElementById("qMarkerLbl").textContent = "时间进度 " + timeRate.toFixed(1) + "%（应达 " + expectedUnits + " 台）";
+
+    document.getElementById("qStatsLine").innerHTML =
+      '<div class="q-stat-pill"><span>季度累计已发</span><strong class="num">' + qDone + ' / ' + m.quarterTarget + ' 台</strong></div>' +
+      '<div class="q-stat-pill"><span>剩余待发目标</span><strong class="num">' + qRemain + ' 台（剩 ' + remainDays + ' 天）</strong></div>' +
+      '<div class="q-stat-pill"><span>附属账单已付清</span><strong class="num tone-good">' + paidUnits + ' 台（' + paidPct + '%）</strong></div>' +
+      '<div class="q-stat-pill"><span>日均追赶提速缺口</span><strong class="num tone-warn">+' + (neededDaily - curDaily).toFixed(1) + ' 台/天</strong></div>';
+
+    document.getElementById("tabShip").textContent = "发货总览 (" + curShip + "台)";
+    document.getElementById("tabDue").textContent = "逾期风险 (" + curTotal.all + ")";
+  }
+
+  function renderInsights(containerId, items) {
+    document.getElementById(containerId).innerHTML = items.map(function (it) {
+      return '<div class="insight-card" style="--ins-color:' + it.color + ';">' +
+        '<div class="insight-tag">' + it.tag + '</div>' +
+        '<div class="insight-body num">' + it.text + '</div>' +
+      '</div>';
+    }).join("");
+  }
+
+  // ==================== 2. 发货总览渲染 ====================
+  function renderShipping() {
+    var m = DASHBOARD_DATA.meta;
+    var allShip = DASHBOARD_DATA.ship;
+    var totalV = allShip.reduce(function (a, c) { return a + c.v; }, 0);
+    var totalPay = allShip.reduce(function (a, c) { return a + c.pay; }, 0);
+    var totalPrev = allShip.reduce(function (a, c) { return a + c.prev; }, 0);
+    var top2V = allShip[0].v + allShip[1].v;
+    var top5V = allShip.slice(0, 5).reduce(function (a, c) { return a + c.v; }, 0);
+
+    document.getElementById("shipRankTitle").textContent = "本月发货排行（" + m.shipRange + "）";
+    document.getElementById("shipRankSub").textContent = "累计 " + totalV + " 台 · 较上周净增 +" + (totalV - totalPrev) + " 台";
+    document.getElementById("shipCmpTitle").textContent = "渠道发货周对比（本周 " + m.shipRange + " vs 上周 " + m.prevShipRange + "）";
+
+    document.getElementById("shipMiniStrip").innerHTML =
+      '<div class="mini-item"><div class="ml">双主力集中度（苏州 + GEEX）</div><div class="mv num">' + top2V + ' 台 · ' + (top2V / totalV * 100).toFixed(1) + '%</div></div>' +
+      '<div class="mini-item"><div class="ml">TOP5 渠道合计</div><div class="mv num">' + top5V + ' 台 · ' + (top5V / totalV * 100).toFixed(1) + '%</div></div>' +
+      '<div class="mini-item"><div class="ml">附属账单已付清 / 支付中</div><div class="mv num">' + (totalV - totalPay) + ' 台 / <span class="tone-warn">' + totalPay + ' 台</span></div></div>' +
+      '<div class="mini-item"><div class="ml">渠道动销环比</div><div class="mv num"><span class="tone-good">10 增长</span> · 2 新增 · 0 下滑</div></div>';
+
+    var list = allShip.filter(function (c, idx) {
+      if (state.shipFilter === "top5") return idx < 5;
+      if (state.shipFilter === "station") return c.type === "驻点";
+      if (state.shipFilter === "person") return c.type === "个人";
+      if (state.shipFilter === "paying") return c.pay > 0;
+      return true;
+    }).slice();
+
+    list.sort(function (a, b) {
+      if (state.shipSort === "delta") return (b.v - b.prev) - (a.v - a.prev) || (b.v - a.v);
+      if (state.shipSort === "pay") return (b.pay - a.pay) || (b.v - a.v);
+      return (b.v - a.v) || (a._idx - b._idx);
+    });
+
+    var maxV = allShip[0].v || 1;
+    var barHtml = "";
+    list.forEach(function (c, i) {
+      var paid = Math.max(0, c.v - c.pay);
+      var wPaid = c.v === 0 ? 0 : (paid / maxV * 100);
+      var wPay = c.v === 0 ? 0 : (c.pay / maxV * 100);
+      if (c.v > 0 && wPaid + wPay < 3.5) wPaid = 3.5 - wPay;
+      var rankCls = i === 0 ? " rank-1" : (i === 1 ? " rank-2" : (i === 2 ? " rank-3" : ""));
+      barHtml +=
+        '<div class="bar-row">' +
+          '<div class="bar-name"><span class="rank-badge num' + rankCls + '">' + (i + 1) + '</span><span>' + c.name + '</span>' + typeBadgeHtml(c.type) + '</div>' +
+          '<div class="bar-track" title="已付清 ' + paid + ' 台 / 支付中 ' + c.pay + ' 台">' +
+            '<div class="bar-fill-paid" style="width:' + wPaid.toFixed(2) + '%;"></div>' +
+            (c.pay > 0 ? '<div class="bar-fill-pay" style="width:' + wPay.toFixed(2) + '%;"></div>' : '') +
+          '</div>' +
+          '<div class="bar-val num">' + c.v + ' 台' + (c.pay > 0 ? '<small>(待' + c.pay + ')</small>' : '') + '</div>' +
+          '<div class="badge num b-flat">' + c.share + '</div>' +
+        '</div>';
+    });
+    document.getElementById("bars").innerHTML = barHtml || '<div style="padding:16px;color:var(--t3);font-size:13px;">无匹配渠道</div>';
+
+    var tbl = '<table><thead><tr>' +
+      '<th>渠道</th><th style="width:145px;">占比示意</th><th class="r">本周累计</th><th class="r">已付清</th>' +
+      '<th class="r">支付中</th><th class="r">上周累计</th><th class="c">周环比</th><th class="c">一期评级 &amp; 存量逾期</th>' +
+      '</tr></thead><tbody>';
+
+    list.forEach(function (c) {
+      var d = c.v - c.prev;
+      var badge, dcls;
+      if (c.prev === 0 && c.v > 0) { badge = "新增 +" + c.v; dcls = "b-new"; }
+      else if (d > 0) { badge = "+" + d + " 台"; dcls = "b-up"; }
+      else if (d < 0) { badge = d + " 台"; dcls = "b-down"; }
+      else { badge = "持平"; dcls = "b-flat"; }
+
+      var dueInfo = dueMap[c.name];
+      var riskCell = '<span class="badge b-flat">账单未出期</span>';
+      if (dueInfo && dueInfo.cur) {
+        var rObj = getRatingObj(dueInfo.cur);
+        var over10 = pct(dueInfo.cur.all) >= 10;
+        riskCell = '<span class="rate-tag ' + rObj.rc + '" style="margin-right:6px;">' + rObj.r + '</span>' +
+          '<span class="num" style="font-size:12px;color:' + (over10 ? 'var(--red);font-weight:700;' : 'var(--t2);') + '">逾期 ' + dueInfo.cur.all + '</span>';
+      }
+
+      tbl += '<tr>' +
+        '<td><strong>' + c.name + '</strong>' + typeBadgeHtml(c.type) + '</td>' +
+        '<td><div class="cmp-bar"><i style="width:' + (c.v / maxV * 100).toFixed(1) + '%;"></i></div><span class="sub num">' + c.share + '</span></td>' +
+        '<td class="r num"><strong>' + c.v + '</strong></td>' +
+        '<td class="r num">' + (c.v - c.pay) + '</td>' +
+        '<td class="r num">' + (c.pay > 0 ? '<span class="tone-warn" style="font-weight:700;">' + c.pay + '</span>' : '—') + '</td>' +
+        '<td class="r num">' + (c.prev > 0 ? c.prev : '—') + '</td>' +
+        '<td class="c"><span class="badge num ' + dcls + '">' + badge + '</span></td>' +
+        '<td class="c">' + riskCell + '</td>' +
+      '</tr>';
+    });
+
+    var subV = list.reduce(function (a, c) { return a + c.v; }, 0);
+    var subPay = list.reduce(function (a, c) { return a + c.pay; }, 0);
+    var subPrev = list.reduce(function (a, c) { return a + c.prev; }, 0);
+    var labelTot = state.shipFilter === "all" ? "合计（13 个渠道）" : "当前筛选小计（" + list.length + " 个渠道）";
+    tbl += '<tr class="row-total">' +
+      '<td>' + labelTot + '</td><td></td>' +
+      '<td class="r num">' + subV + '</td>' +
+      '<td class="r num">' + (subV - subPay) + '</td>' +
+      '<td class="r num">' + subPay + '</td>' +
+      '<td class="r num">' + subPrev + '</td>' +
+      '<td class="c"><span class="badge num b-up">+' + (subV - subPrev) + ' 台</span></td>' +
+      '<td class="c"><span class="cmp-note">大盘逾期 ' + curTotal.all + '</span></td>' +
+    '</tr></tbody></table>';
+    document.getElementById("shipCmp").innerHTML = tbl;
+
+    renderInsights("shipFindings", DASHBOARD_DATA.shipInsights);
+  }
+
+  // ==================== 3. 逾期趋势图 ====================
+  var history = weeks.map(function (w) {
+    var t = w.total, ab = splitN(t.alln);
+    var ch = {};
+    w.due.forEach(function (d) { ch[d.name] = pct(d.all); });
+    return {
+      wk: w.wk,
+      range: w.range,
+      total: {
+        p1: pct(t.p1), p2: pct(t.p2), p3: pct(t.p3), p4: pct(t.p4), p5: pct(t.p5), p6: pct(t.p6),
+        all: pct(t.all), done: pct(t.done), bad: ab[0], bill: ab[1]
+      },
+      rawTotal: t,
+      ch: ch
+    };
+  });
+
+  var activeChannelNames = Object.keys(history[history.length - 1].ch).filter(function (n) {
+    return history.some(function (h) { return h.ch[n] != null && h.ch[n] > 0; });
+  });
+
+  var periodDefs = [
+    { k: "p1", name: "一期坏账率" }, { k: "p2", name: "二期坏账率" }, { k: "p3", name: "三期坏账率" },
+    { k: "p4", name: "四期坏账率" }, { k: "p5", name: "五期坏账率" }, { k: "p6", name: "六期坏账率" }
+  ];
+
+  function dueRateAt(wi, name, key) {
+    var w = weeks[wi];
+    for (var i = 0; i < w.due.length; i++) {
+      if (w.due[i].name === name) return pct(w.due[i][key]);
+    }
+    return null;
+  }
+  function dueMetaAt(wi, name, key) {
+    var w = weeks[wi];
+    for (var i = 0; i < w.due.length; i++) {
+      if (w.due[i].name === name) return w.due[i][key + "n"] || "";
+    }
+    return "";
+  }
+
+  function initTrendSubTabs() {
+    var pWrap = document.getElementById("periodSubTabs");
+    pWrap.innerHTML = '<span class="pill-lbl">选择期别：</span>';
+    periodDefs.forEach(function (pd) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "subtab" + (pd.k === state.periodKey ? " on" : "");
+      b.textContent = pd.name;
+      b.addEventListener("click", function () {
+        state.periodKey = pd.k;
+        state.hiddenSeries = {};
+        Array.prototype.forEach.call(pWrap.querySelectorAll(".subtab"), function (x) { x.classList.remove("on"); });
+        b.classList.add("on");
+        renderActiveTrendChart();
+      });
+      pWrap.appendChild(b);
+    });
+
+    var cWrap = document.getElementById("chSubTabs");
+    cWrap.innerHTML = '<span class="pill-lbl">选择有坏账记录渠道：</span>';
+    activeChannelNames.forEach(function (cn) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "subtab" + (cn === state.channelKey ? " on" : "");
+      b.textContent = cn;
+      b.addEventListener("click", function () {
+        state.channelKey = cn;
+        state.hiddenSeries = {};
+        Array.prototype.forEach.call(cWrap.querySelectorAll(".subtab"), function (x) { x.classList.remove("on"); });
+        b.classList.add("on");
+        renderActiveTrendChart();
+      });
+      cWrap.appendChild(b);
+    });
+  }
+
+  function getActiveChartConfig() {
+    var palette = ["#e11d48", "#2563eb", "#16a34a", "#d97706", "#7c3aed", "#0891b2", "#db2777", "#4f46e5"];
+    if (state.trendGroup === "main") {
+      var defs = [
+        { key: "all", name: "账单逾期率" },
+        { key: "p1", name: "一期坏账率" },
+        { key: "p2", name: "二期坏账率" },
+        { key: "p3", name: "三期坏账率" },
+        { key: "p4", name: "四期坏账率" },
+        { key: "done", name: "订单完成率" }
+      ];
+      return {
+        title: "大盘各期坏账率 / 账单逾期率 / 完成率走势（%）",
+        series: defs.map(function (d, i) {
+          return {
+            name: d.name,
+            color: palette[i % palette.length],
+            data: history.map(function (h) { return h.total[d.key]; }),
+            meta: history.map(function (h) { return h.rawTotal[d.key + "n"] || ""; })
+          };
+        })
+      };
+    }
+    if (state.trendGroup === "period") {
+      var pObj = periodDefs.filter(function (x) { return x.k === state.periodKey; })[0] || periodDefs[0];
+      return {
+        title: pObj.name + " · 各重点渠道周度对比（%）",
+        series: activeChannelNames.map(function (cn, i) {
+          return {
+            name: cn,
+            color: palette[i % palette.length],
+            data: history.map(function (_, wi) { return dueRateAt(wi, cn, pObj.k); }),
+            meta: history.map(function (_, wi) { return dueMetaAt(wi, cn, pObj.k); })
+          };
+        })
+      };
+    }
+    var cDefs = [
+      { key: "all", name: "账单逾期率" },
+      { key: "p1", name: "一期坏账" },
+      { key: "p2", name: "二期坏账" },
+      { key: "p3", name: "三期坏账" },
+      { key: "p4", name: "四期坏账" },
+      { key: "p5", name: "五期坏账" }
+    ];
+    return {
+      title: state.channelKey + " · 总逾期率与各期坏账率走势（%）",
+      series: cDefs.map(function (cd, i) {
+        return {
+          name: cd.name,
+          color: palette[i % palette.length],
+          data: history.map(function (_, wi) { return dueRateAt(wi, state.channelKey, cd.key); }),
+          meta: history.map(function (_, wi) { return dueMetaAt(wi, state.channelKey, cd.key); })
+        };
+      })
+    };
+  }
+
+  function renderActiveTrendChart() {
+    var cfg = getActiveChartConfig();
+    document.getElementById("activeChartTitle").textContent = cfg.title;
+
+    var legWrap = document.getElementById("trendLegend");
+    legWrap.innerHTML = "";
+    cfg.series.forEach(function (s) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      var isOff = !!state.hiddenSeries[s.name];
+      btn.className = "leg-btn" + (isOff ? " off" : "");
+      btn.innerHTML = '<span class="leg-dot" style="background:' + s.color + ';"></span><span>' + s.name + '</span>';
+      btn.addEventListener("click", function () {
+        state.hiddenSeries[s.name] = !state.hiddenSeries[s.name];
+        renderActiveTrendChart();
+      });
+      legWrap.appendChild(btn);
+    });
+
+    var el = document.getElementById("trendCanvas");
+    var W = el.clientWidth || 840;
+    var H = el.clientHeight || 305;
+    var padL = 46, padR = 46, padT = 22, padB = 30;
+    var iw = Math.max(120, W - padL - padR);
+    var ih = Math.max(100, H - padT - padB);
+    var labels = history.map(function (h) { return h.wk; });
+
+    var visibleSeries = cfg.series.filter(function (s) { return !state.hiddenSeries[s.name]; });
+    var allVals = [];
+    visibleSeries.forEach(function (s) {
+      s.data.forEach(function (v) { if (v != null) allVals.push(v); });
+    });
+    if (state.showWarnLine) allVals.push(10.5);
+    var maxV = (allVals.length ? Math.max.apply(null, allVals) : 10) * 1.15;
+    if (maxV <= 0) maxV = 5;
+
+    function xPos(i) { return padL + (labels.length <= 1 ? iw / 2 : i * iw / (labels.length - 1)); }
+    function yPos(v) { return padT + ih - (v / maxV) * ih; }
+
+    var isDark = state.theme === "dark";
+    var gridStroke = isDark ? "#243047" : "#e2e8f0";
+    var axisText = isDark ? "#94a3b8" : "#64748b";
+    var haloColor = isDark ? "#1a2234" : "#f8fafd";
+
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" height="' + H + '" role="img" aria-label="' + cfg.title + '">';
+    for (var g = 0; g <= 4; g++) {
+      var gv = maxV * g / 4;
+      var gy = yPos(gv);
+      svg += '<line x1="' + padL + '" y1="' + gy + '" x2="' + (W - padR) + '" y2="' + gy + '" stroke="' + gridStroke + '" stroke-width="1"/>';
+      svg += '<text x="' + (padL - 8) + '" y="' + (gy + 4) + '" text-anchor="end" font-size="11" fill="' + axisText + '">' + gv.toFixed(gv >= 12 ? 0 : 1) + '%</text>';
+    }
+
+    if (state.showWarnLine && 10 <= maxV) {
+      var wy = yPos(10);
+      svg += '<line x1="' + padL + '" y1="' + wy + '" x2="' + (W - padR) + '" y2="' + wy + '" stroke="#e11d48" stroke-width="1.4" stroke-dasharray="5,4" opacity="0.75"/>';
+      svg += '<text x="' + (W - padR - 4) + '" y="' + (wy - 5) + '" text-anchor="end" font-size="10.5" font-weight="700" fill="#e11d48">10% 关注线</text>';
+    }
+
+    labels.forEach(function (lb, i) {
+      svg += '<text x="' + xPos(i) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="11.5" font-weight="600" fill="' + axisText + '">' + lb + '</text>';
+    });
+
+    svg += '<line id="hoverGuide" x1="0" y1="' + padT + '" x2="0" y2="' + (padT + ih) + '" stroke="' + axisText + '" stroke-width="1" stroke-dasharray="3,3" style="display:none;"/>';
+
+    var usedYByCol = labels.map(function () { return []; });
+
+    visibleSeries.forEach(function (s) {
+      var pts = [];
+      s.data.forEach(function (v, i) {
+        if (v != null) pts.push(xPos(i).toFixed(1) + "," + yPos(v).toFixed(1));
+      });
+      if (pts.length > 1) {
+        svg += '<polyline points="' + pts.join(" ") + '" fill="none" stroke="' + s.color + '" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';
+      }
+      s.data.forEach(function (v, i) {
+        if (v == null) return;
+        var cx = xPos(i), cy = yPos(v);
+        svg += '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="4.6" fill="' + s.color + '" stroke="' + haloColor + '" stroke-width="2"/>';
+        if (state.showLabels) {
+          var ly = cy - 8;
+          var colUsed = usedYByCol[i];
+          for (var attempt = 0; attempt < 4; attempt++) {
+            var clash = colUsed.some(function (prevY) { return Math.abs(prevY - ly) < 12; });
+            if (!clash) break;
+            ly = attempt % 2 === 0 ? cy + 14 + attempt * 4 : cy - 12 - attempt * 5;
+          }
+          if (Math.abs(ly - cy) <= 22) {
+            colUsed.push(ly);
+            var anchor = i === 0 ? "start" : (i === labels.length - 1 ? "end" : "middle");
+            var lx = i === 0 ? cx + 4 : (i === labels.length - 1 ? cx - 4 : cx);
+            svg += '<text x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="' + anchor + '" font-size="10.5" font-weight="700" fill="' + s.color + '" style="paint-order:stroke;stroke:' + haloColor + ';stroke-width:3px;stroke-linejoin:round;">' + v.toFixed(2) + '</text>';
+          }
+        }
+      });
+    });
+
+    svg += '</svg><div class="chart-tip" id="trendTip"></div>';
+    el.innerHTML = svg;
+
+    var tip = document.getElementById("trendTip");
+    var guide = document.getElementById("hoverGuide");
+
+    el.onmousemove = function (e) {
+      if (!visibleSeries.length) return;
+      var rect = el.getBoundingClientRect();
+      var mx = e.clientX - rect.left;
+      var bestIdx = 0, bestDist = Infinity;
+      labels.forEach(function (_, i) {
+        var d = Math.abs(xPos(i) - mx);
+        if (d < bestDist) { bestDist = d; bestIdx = i; }
+      });
+      var gx = xPos(bestIdx);
+      guide.setAttribute("x1", gx);
+      guide.setAttribute("x2", gx);
+      guide.style.display = "";
+
+      var hObj = history[bestIdx];
+      var rows = '<div class="tt-head">' + hObj.wk + ' 周（' + hObj.range + '）</div>';
+      visibleSeries.forEach(function (s) {
+        var val = s.data[bestIdx];
+        if (val == null) return;
+        var mt = s.meta && s.meta[bestIdx] ? " (" + s.meta[bestIdx] + ")" : "";
+        rows += '<div class="tt-row"><span class="tt-left"><i class="tt-dot" style="background:' + s.color + ';"></i>' + s.name + '</span><span class="num"><strong>' + val.toFixed(2) + '%</strong>' + mt + '</span></div>';
+      });
+      tip.innerHTML = rows;
+      tip.style.display = "block";
+      var px = mx + 14, py = (e.clientY - rect.top) + 10;
+      if (px + tip.offsetWidth > rect.width - 8) px = mx - tip.offsetWidth - 14;
+      if (py + tip.offsetHeight > rect.height - 8) py = Math.max(6, rect.height - tip.offsetHeight - 8);
+      tip.style.left = Math.max(6, px) + "px";
+      tip.style.top = Math.max(6, py) + "px";
+    };
+    el.onmouseleave = function () {
+      tip.style.display = "none";
+      guide.style.display = "none";
+    };
+  }
+
+  // ==================== 4. 逾期汇总表、渠道明细表与历史归档 ====================
+  function renderSummaryAndArchive() {
+    function sumCell(t, k) {
+      if (!t[k] || t[k] === "—") return '<td class="r num" style="color:var(--t4);">—</td>';
+      return '<td class="r num"><strong>' + t[k] + '</strong><span class="sub">' + t[k + "n"] + '</span></td>';
+    }
+    var sumHtml = '<table class="due-table"><thead><tr><th>周次</th>' +
+      '<th class="r">一期坏账</th><th class="r">二期坏账</th><th class="r">三期坏账</th><th class="r">四期坏账</th><th class="r">五期坏账</th><th class="r">六期坏账</th>' +
+      '<th class="r">账单逾期率</th><th class="c">周环比</th><th class="r">M2+ 坏账</th><th class="r">订单完成率</th></tr></thead><tbody>';
+
+    weeks.forEach(function (w, idx) {
+      var t = w.total;
+      var prevW = idx > 0 ? weeks[idx - 1].total : null;
+      var wowHtml = '<span class="badge b-flat">基期</span>';
+      if (prevW) {
+        var diff = (pct(t.all) - pct(prevW.all));
+        if (diff > 0.001) wowHtml = '<span class="badge num b-down">↑ +' + diff.toFixed(2) + 'pt</span>';
+        else if (diff < -0.001) wowHtml = '<span class="badge num b-up">↓ ' + Math.abs(diff).toFixed(2) + 'pt</span>';
+        else wowHtml = '<span class="badge num b-flat">持平</span>';
+      }
+      var m2 = m2Count(t);
+      sumHtml += '<tr><td><strong>' + w.wk + '</strong><span class="sub num">' + w.range + '</span></td>' +
+        sumCell(t, "p1") + sumCell(t, "p2") + sumCell(t, "p3") + sumCell(t, "p4") + sumCell(t, "p5") + sumCell(t, "p6") +
+        sumCell(t, "all") +
+        '<td class="c">' + wowHtml + '</td>' +
+        '<td class="r num">' + (m2 > 0 ? '<strong class="tone-warn">' + m2 + ' 笔</strong>' : '0 笔') + '</td>' +
+        sumCell(t, "done") + '</tr>';
+    });
+    sumHtml += '</tbody></table>';
+    document.getElementById("summaryWrap").innerHTML = sumHtml;
+
+    function archCell(d, k) {
+      if (!d[k] || d[k] === "—") return '<td class="r num" style="color:var(--t4);">—</td>';
+      return '<td class="r num">' + d[k] + '<span class="sub">' + (d[k + "n"] || "") + '</span></td>';
+    }
+    var archHtml = "";
+    weeks.slice().reverse().forEach(function (w, revIdx) {
+      var openAttr = (state.archAllOpen || revIdx === 0) ? " open" : "";
+      archHtml += '<details class="archive"' + openAttr + '><summary><span>' + w.wk + ' 周各渠道完整快照</span>' +
+        '<span class="arc-meta num">' + w.range + ' · 大盘逾期率 ' + w.total.all + '（' + w.total.alln + '）· M2+ ' + m2Count(w.total) + ' 笔</span></summary>';
+      archHtml += '<div class="archive-body"><div class="table-scroll"><table class="due-table"><thead><tr><th>渠道</th>' +
+        '<th class="r">一期</th><th class="r">二期</th><th class="r">三期</th><th class="r">四期</th><th class="r">五期</th><th class="r">六期</th>' +
+        '<th class="r">账单逾期率</th><th class="r">完成率</th><th class="c">一期评级</th></tr></thead><tbody>';
+      w.due.forEach(function (d) {
+        var rObj = getRatingObj(d);
+        archHtml += '<tr><td><strong>' + d.name + '</strong></td>' +
+          archCell(d, "p1") + archCell(d, "p2") + archCell(d, "p3") + archCell(d, "p4") + archCell(d, "p5") + archCell(d, "p6") +
+          archCell(d, "all") + archCell(d, "done") +
+          '<td class="c"><span class="rate-tag ' + rObj.rc + '">' + rObj.r + '</span></td></tr>';
+      });
+      archHtml += '<tr class="row-total"><td>合计</td>' +
+        archCell(w.total, "p1") + archCell(w.total, "p2") + archCell(w.total, "p3") + archCell(w.total, "p4") + archCell(w.total, "p5") + archCell(w.total, "p6") +
+        archCell(w.total, "all") + archCell(w.total, "done") + '<td></td></tr></tbody></table></div></div></details>';
+    });
+    document.getElementById("archiveWrap").innerHTML = archHtml;
+  }
+
+  function renderDueTable() {
+    function arrTag(v, d) {
+      if (d === "up") return '<span style="color:var(--red);font-size:10.5px;font-weight:700;margin-left:3px;white-space:nowrap;">↑' + v + '</span>';
+      if (d === "down") return '<span style="color:var(--green);font-size:10.5px;font-weight:700;margin-left:3px;white-space:nowrap;">↓' + String(v).replace("-", "") + '</span>';
+      if (d === "new") return '<span style="color:var(--blue);font-size:10px;font-weight:700;margin-left:3px;white-space:nowrap;">新</span>';
+      return "";
+    }
+    function cellHtml(cur, prev, k) {
+      var kn = k + "n";
+      if (!cur || !cur[k] || cur[k] === "—") {
+        return '<td class="r num" style="color:var(--t4);">—' +
+          (prev && prev[k] && prev[k] !== "—" ? '<span class="prev">上 ' + prev[k] + '</span>' : '') + '</td>';
+      }
+      var arrow = arrTag(cur[k + "v"], cur[k + "d"]);
+      var isHigh = (k === "all" && pct(cur[k]) >= 10) || (k === "p1" && pct(cur[k]) >= 8);
+      return '<td class="r num">' +
+        '<span style="font-weight:700;' + (isHigh ? 'color:var(--red);' : '') + '">' + cur[k] + '</span>' + arrow +
+        '<span class="sub">' + cur[kn] + '</span>' +
+        '<span class="prev">' + (prev ? "上 " + prev[k] : "新渠道") + '</span>' +
+      '</td>';
+    }
+
+    var kw = state.dueSearch.trim().toLowerCase();
+    var filtered = due.filter(function (c) {
+      if (kw && c.name.toLowerCase().indexOf(kw) === -1) return false;
+      var rUse = getRatingObj(c.cur).r;
+      if (state.dueFilter === "risk") return pct(c.cur.all) >= 10 || c.warn || rUse === "C" || rUse === "D";
+      if (state.dueFilter === "bc") return rUse === "A" || rUse === "B" || rUse === "C" || rUse === "D";
+      if (state.dueFilter === "s") return rUse === "S";
+      return true;
+    }).slice();
+
+    filtered.sort(function (a, b) {
+      if (state.dueSort === "bills") return splitN(b.cur.p1n)[1] - splitN(a.cur.p1n)[1];
+      if (state.dueSort === "all") return (pct(b.cur.all) || 0) - (pct(a.cur.all) || 0) || (splitN(b.cur.p1n)[1] - splitN(a.cur.p1n)[1]);
+      if (state.dueSort === "p1") return (pct(b.cur.p1) || 0) - (pct(a.cur.p1) || 0);
+      if (state.dueSort === "delta") return parseDeltaPt(b.cur.delta) - parseDeltaPt(a.cur.delta);
+      return a._idx - b._idx;
+    });
+
+    var rows = "";
+    filtered.forEach(function (c) {
+      var p = prevDueMap[c.name] || null;
+      var cur = c.cur;
+      var strictObj = calcStrictRating(cur.p1);
+      var rObj = getRatingObj(cur);
+      var over10 = pct(cur.all) >= 10;
+      var over10Html = over10 ? '<div><span class="over10-pill">总逾期≥10%</span></div>' : '';
+      var diffHint = (state.strictRating && strictObj.r !== cur.r)
+        ? '<span class="rule-diff">原表:' + cur.r + '</span>'
+        : (!state.strictRating && strictObj.r !== cur.r ? '<span class="rule-diff">公式:' + strictObj.r + '</span>' : '');
+
+      var deltaBadge = '<span class="badge num ' + cur.dcls + '">' +
+        (cur.dcls === "b-down" ? "↑ " + cur.delta :
+         cur.dcls === "b-up" ? "↓ " + cur.delta.replace("-", "") :
+         cur.dcls === "b-flat" ? "→ 持平" : cur.delta) + '</span>';
+
+      rows += '<tr' + ((c.warn || over10) ? ' class="warn-row"' : '') + '>' +
+        '<td><strong>' + c.name + '</strong>' + (shipMap[c.name] ? '<span class="sub num">本月发 ' + shipMap[c.name].v + ' 台</span>' : '<span class="sub">本月未发货</span>') + '</td>' +
+        cellHtml(cur, p, "p1") + cellHtml(cur, p, "p2") + cellHtml(cur, p, "p3") +
+        cellHtml(cur, p, "p4") + cellHtml(cur, p, "p5") + cellHtml(cur, p, "p6") +
+        cellHtml(cur, p, "all") + cellHtml(cur, p, "done") +
+        '<td class="c">' + deltaBadge + '</td>' +
+        '<td class="c"><span class="rate-tag ' + rObj.rc + '">' + rObj.r + '</span>' + over10Html + diffHint + '</td>' +
+        '<td class="due-st' + ((c.warn || over10) ? ' warn' : '') + '">' + c.st + '</td>' +
+      '</tr>';
+    });
+
+    rows += '<tr class="row-total"><td>大盘合计（13 渠道）</td>' +
+      cellHtml(curTotal, prevTotal, "p1") + cellHtml(curTotal, prevTotal, "p2") + cellHtml(curTotal, prevTotal, "p3") +
+      cellHtml(curTotal, prevTotal, "p4") + cellHtml(curTotal, prevTotal, "p5") + cellHtml(curTotal, prevTotal, "p6") +
+      cellHtml(curTotal, prevTotal, "all") + cellHtml(curTotal, prevTotal, "done") +
+      '<td class="c"><span class="badge num ' + curTotal.dcls + '">↑ ' + curTotal.delta + '</span></td>' +
+      '<td class="c"><span class="rate-tag ' + calcStrictRating(curTotal.p1).rc + '">' + calcStrictRating(curTotal.p1).r + '</span></td>' +
+      '<td><span class="cmp-note">M2+ 共 5 笔</span></td></tr>';
+
+    document.getElementById("dueBody").innerHTML = rows;
+    renderInsights("dueFindings", DASHBOARD_DATA.dueInsights);
+  }
+
+  // ==================== 5. 产风联动矩阵 ====================
+  function getMergedChannels() {
+    var names = [];
+    DASHBOARD_DATA.ship.forEach(function (s) { if (names.indexOf(s.name) === -1) names.push(s.name); });
+    due.forEach(function (d) { if (names.indexOf(d.name) === -1) names.push(d.name); });
+
+    return names.map(function (name) {
+      var s = shipMap[name] || null;
+      var d = dueMap[name] || null;
+      var bills = d ? splitN(d.cur.p1n)[1] : 0;
+      var badAll = d ? splitN(d.cur.alln)[0] : 0;
+      var allRate = d ? pct(d.cur.all) : null;
+      var p1Rate = d ? pct(d.cur.p1) : null;
+      var m2 = d ? m2Count(d.cur) : 0;
+      var rObj = d ? getRatingObj(d.cur) : { r: "待出期", rc: "b-flat" };
+      return {
+        name: name,
+        type: s && s.type ? s.type : "",
+        shipV: s ? s.v : 0,
+        shipPrev: s ? s.prev : 0,
+        shipPay: s ? s.pay : 0,
+        hasDue: !!d,
+        bills: bills,
+        badAll: badAll,
+        allRate: allRate,
+        allStr: d ? d.cur.all : "未出期",
+        p1Rate: p1Rate,
+        p1Str: d ? d.cur.p1 : "—",
+        m2: m2,
+        r: rObj.r,
+        rc: rObj.rc,
+        st: d ? d.st : "本月有发货 · 暂未进入到期逾期统计表"
+      };
+    });
+  }
+
+  function renderCrossMatrix() {
+    var merged = getMergedChannels();
+
+    var qCore = merged.filter(function (c) { return c.shipV >= 15 && c.hasDue && c.allRate < 10; });
+    var qRisk = merged.filter(function (c) { return c.hasDue && c.allRate >= 10; });
+    var qSeed = merged.filter(function (c) { return c.hasDue && c.allRate === 0 && c.shipV < 15; });
+    var qUnbilled = merged.filter(function (c) { return !c.hasDue && c.shipV > 0; });
+
+    function tagList(arr, fn) {
+      return arr.map(function (c) { return '<span class="q-tag num">' + fn(c) + '</span>'; }).join("");
+    }
+
+    document.getElementById("quadSummaryCards").innerHTML =
+      '<div class="quad-card">' +
+        '<div class="quad-title"><span>稳健主力区（发货 ≥15 台 · 总逾期 &lt;10%）</span><span class="badge b-up">' + qCore.length + ' 家</span></div>' +
+        '<div class="quad-desc">支撑季度目标的核心基本盘；商丘李总一期 3.70%（A级），苏州需重点跟进 2 笔四期坏账。</div>' +
+        '<div class="quad-tags">' + tagList(qCore, function (c) { return "<strong>" + c.name + "</strong> " + c.shipV + "台 · " + c.r + "级 (" + c.allStr + ")"; }) + '</div>' +
+      '</div>' +
+      '<div class="quad-card">' +
+        '<div class="quad-title"><span>高逾期管控区（总账单逾期 ≥10%）</span><span class="badge b-down">' + qRisk.length + ' 家</span></div>' +
+        '<div class="quad-desc">即科一期 4.79%（A级）但二至四期累积致总逾期 10.20%；薛浩本月仍发 15 台且总逾期 10.58%，建议控量催收。</div>' +
+        '<div class="quad-tags">' + tagList(qRisk, function (c) { return "<strong>" + c.name + "</strong> 发" + c.shipV + "台 · <span class='tone-bad'>" + c.allStr + "</span> (" + c.r + "级)"; }) + '</div>' +
+      '</div>' +
+      '<div class="quad-card">' +
+        '<div class="quad-title"><span>零坏账培育区（S 级 0% 逾期）</span><span class="badge b-new">' + qSeed.length + ' 家</span></div>' +
+        '<div class="quad-desc">历史账单保持零违约但单量较小，可在核验资质后适度倾斜配额以分担季度追赶压力。</div>' +
+        '<div class="quad-tags">' + tagList(qSeed, function (c) { return "<strong>" + c.name + "</strong> 发" + c.shipV + "台 · 存量" + c.bills + "单"; }) + '</div>' +
+      '</div>' +
+      '<div class="quad-card">' +
+        '<div class="quad-title"><span>仅发货 / 账单未出期渠道</span><span class="badge b-warn">' + qUnbilled.length + ' 家</span></div>' +
+        '<div class="quad-desc">GEEX 本月已发 39 台居全盘第 2（含 7 台购买金支付中），需提前建立首期账单表现跟踪。</div>' +
+        '<div class="quad-tags">' + tagList(qUnbilled, function (c) { return "<strong>" + c.name + "</strong> 发" + c.shipV + "台" + (c.shipPay ? " (待付" + c.shipPay + ")" : ""); }) + '</div>' +
+      '</div>';
+
+    var box = document.getElementById("quadChartBox");
+    var W = box.clientWidth || 840;
+    var H = box.clientHeight || 305;
+    var padL = 52, padR = 36, padT = 24, padB = 36;
+    var iw = Math.max(150, W - padL - padR);
+    var ih = Math.max(120, H - padT - padB);
+    var maxX = 65;
+    var maxY = 24;
+
+    function sx(v) { return padL + (Math.min(maxX, v) / maxX) * iw; }
+    function sy(v) { return padT + ih - (Math.min(maxY, Math.max(0, v)) / maxY) * ih; }
+
+    var isDark = state.theme === "dark";
+    var gridStroke = isDark ? "#243047" : "#e2e8f0";
+    var axisText = isDark ? "#94a3b8" : "#64748b";
+
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" height="' + H + '" role="img" aria-label="发货与逾期四象限散点图">';
+    [0, 5, 10, 15, 20].forEach(function (yv) {
+      var yy = sy(yv);
+      svg += '<line x1="' + padL + '" y1="' + yy + '" x2="' + (W - padR) + '" y2="' + yy + '" stroke="' + gridStroke + '" stroke-width="1"/>';
+      svg += '<text x="' + (padL - 8) + '" y="' + (yy + 4) + '" text-anchor="end" font-size="11" fill="' + axisText + '">' + yv + '%</text>';
+    });
+    [0, 15, 30, 45, 60].forEach(function (xv) {
+      var xx = sx(xv);
+      svg += '<line x1="' + xx + '" y1="' + padT + '" x2="' + xx + '" y2="' + (padT + ih) + '" stroke="' + gridStroke + '" stroke-width="1"/>';
+      svg += '<text x="' + xx + '" y="' + (H - 10) + '" text-anchor="middle" font-size="11" fill="' + axisText + '">' + xv + '台</text>';
+    });
+
+    svg += '<line x1="' + padL + '" y1="' + sy(10) + '" x2="' + (W - padR) + '" y2="' + sy(10) + '" stroke="#e11d48" stroke-width="1.4" stroke-dasharray="5,4" opacity="0.75"/>';
+    svg += '<text x="' + (W - padR - 4) + '" y="' + (sy(10) - 5) + '" text-anchor="end" font-size="10.5" font-weight="700" fill="#e11d48">10% 逾期警戒线</text>';
+    svg += '<line x1="' + sx(15) + '" y1="' + padT + '" x2="' + sx(15) + '" y2="' + (padT + ih) + '" stroke="#2563eb" stroke-width="1.2" stroke-dasharray="5,4" opacity="0.6"/>';
+    svg += '<text x="' + (sx(15) + 6) + '" y="' + (padT + 12) + '" font-size="10.5" font-weight="700" fill="#2563eb">15台 主力线</text>';
+
+    merged.forEach(function (c) {
+      var yVal = c.hasDue ? c.allRate : 0;
+      var cx = sx(c.shipV);
+      var cy = sy(yVal);
+      var r = c.hasDue ? Math.max(5.5, Math.min(20, 4.5 + Math.sqrt(c.bills) * 0.58)) : 7.5;
+      var fill = !c.hasDue ? "#d97706" : (c.allRate >= 10 ? "#e11d48" : (c.allRate === 0 ? "#16a34a" : "#2563eb"));
+      var tipData = c.name + "||12月发货: " + c.shipV + " 台 (待付 " + c.shipPay + ")||存量账单: " + (c.hasDue ? c.bills + " 单" : "未出期") + "||总逾期率: " + c.allStr + " · 一期评级: " + c.r;
+      svg += '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + r.toFixed(1) + '" fill="' + fill + '" fill-opacity="0.74" stroke="' + fill + '" stroke-width="1.8" data-qtip="' + tipData + '"/>';
+      if (c.shipV >= 9 || c.bills >= 50 || yVal >= 10) {
+        var lblX = cx + r + 4;
+        var anchor = "start";
+        if (cx > W - padR - 95) { lblX = cx - r - 4; anchor = "end"; }
+        svg += '<text x="' + lblX.toFixed(1) + '" y="' + (cy + 3.5).toFixed(1) + '" text-anchor="' + anchor + '" font-size="11" font-weight="600" fill="' + axisText + '">' + c.name + '</text>';
+      }
+    });
+    svg += '</svg><div class="chart-tip" id="quadTip"></div>';
+    box.innerHTML = svg;
+
+    var qTip = document.getElementById("quadTip");
+    box.onmouseover = function (e) {
+      var target = e.target && e.target.getAttribute ? e.target : null;
+      var raw = target ? target.getAttribute("data-qtip") : null;
+      if (!raw) return;
+      var p = raw.split("||");
+      qTip.innerHTML = '<div class="tt-head">' + p[0] + '</div>' +
+        '<div style="line-height:1.6;">' + p[1] + '<br/>' + p[2] + '<br/>' + p[3] + '</div>';
+      qTip.style.display = "block";
+    };
+    box.onmousemove = function (e) {
+      if (qTip.style.display !== "block") return;
+      var rect = box.getBoundingClientRect();
+      var px = e.clientX - rect.left + 12, py = e.clientY - rect.top + 12;
+      if (px + qTip.offsetWidth > rect.width - 8) px = e.clientX - rect.left - qTip.offsetWidth - 12;
+      if (py + qTip.offsetHeight > rect.height - 8) py = Math.max(6, rect.height - qTip.offsetHeight - 8);
+      qTip.style.left = Math.max(6, px) + "px";
+      qTip.style.top = Math.max(6, py) + "px";
+    };
+    box.onmouseleave = function () { qTip.style.display = "none"; };
+
+    var ct = '<table class="due-table"><thead><tr>' +
+      '<th>渠道名称</th><th class="r">12月发货</th><th class="r">周净增</th><th class="r">购买金支付中</th>' +
+      '<th class="r">存量账单数</th><th class="r">一期坏账率</th><th class="r">总账单逾期率</th><th class="r">M2+ 坏账</th><th class="c">一期评级</th><th>协同建议 / 状态</th>' +
+      '</tr></thead><tbody>';
+    merged.forEach(function (c) {
+      var dShip = c.shipV - c.shipPrev;
+      ct += '<tr' + (c.hasDue && c.allRate >= 10 ? ' class="warn-row"' : '') + '>' +
+        '<td><strong>' + c.name + '</strong>' + typeBadgeHtml(c.type) + '</td>' +
+        '<td class="r num"><strong>' + c.shipV + ' 台</strong></td>' +
+        '<td class="r num">' + (dShip > 0 ? '<span class="tone-good">+' + dShip + '</span>' : (c.shipV > 0 ? '持平' : '—')) + '</td>' +
+        '<td class="r num">' + (c.shipPay > 0 ? '<span class="tone-warn">' + c.shipPay + ' 台</span>' : '—') + '</td>' +
+        '<td class="r num">' + (c.hasDue ? c.bills + ' 单' : '—') + '</td>' +
+        '<td class="r num">' + c.p1Str + '</td>' +
+        '<td class="r num" style="' + (c.hasDue && c.allRate >= 10 ? 'color:var(--red);font-weight:700;' : 'font-weight:600;') + '">' + c.allStr + '</td>' +
+        '<td class="r num">' + (c.m2 > 0 ? '<strong class="tone-warn">' + c.m2 + ' 笔</strong>' : (c.hasDue ? '0' : '—')) + '</td>' +
+        '<td class="c">' + (c.hasDue ? '<span class="rate-tag ' + c.rc + '">' + c.r + '</span>' : '<span class="badge b-warn">待出期</span>') + '</td>' +
+        '<td class="due-st">' + c.st + '</td>' +
+      '</tr>';
+    });
+    ct += '</tbody></table>';
+    document.getElementById("crossTableWrap").innerHTML = ct;
+  }
+
+  // ==================== 6. CSV / HTML 导出与周五更新模板 ====================
+  function downloadBlob(filename, content, mime) {
+    var blob = new Blob([content], { type: mime });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 600);
+    showToast("已下载 " + filename);
+  }
+
+  function downloadCsv(filename, rows) {
+    var csv = "\uFEFF" + rows.map(function (r) {
+      return r.map(function (cell) {
+        var s = String(cell == null ? "" : cell).replace(/"/g, '""');
+        return /[",\n]/.test(s) ? '"' + s + '"' : s;
+      }).join(",");
+    }).join("\n");
+    downloadBlob(filename, csv, "text/csv;charset=utf-8;");
+  }
+
+  var fridayTemplateText = JSON.stringify({
+    weekTag: "12.18（下周五更新填入）",
+    dateRange: "12.12–12.18",
+    ratingRule: "严格按一期坏账率自动计算：S<3% / A 3-5% / B 5-8% / C 8-12% / D>=12%",
+    note: "每周五直接把最新《上周发货与逾期分析.xlsx》或截图发给我，我会自动追加新周并输出同名 index.html 供你覆盖固定链接"
+  }, null, 2);
+
+  document.getElementById("tplPre").textContent = fridayTemplateText;
+
+  // ==================== 7. 事件绑定 ====================
+  function syncRatingBtnUI() {
+    var btn = document.getElementById("ratingModeBtn");
+    btn.classList.toggle("on", state.strictRating);
+    btn.textContent = state.strictRating ? "评级显示：严格一期公式（默认）" : "评级显示：原表人工评级";
+    document.getElementById("viewQuickHint").textContent = state.strictRating
+      ? "当前评级标准：严格按一期坏账率自动评级（S<3% / A 3–5% / B 5–8% / C 8–12% / D≥12%）"
+      : "当前评级标准：显示原周报人工调级结果";
+  }
+
+  function switchMainTab(tabName) {
+    state.activeTab = tabName;
+    var map = {
+      ship: { btn: "tabShip", panel: "panelShip" },
+      due: { btn: "tabDue", panel: "panelDue" },
+      cross: { btn: "tabCross", panel: "panelCross" }
+    };
+    Object.keys(map).forEach(function (k) {
+      var active = k === tabName;
+      var btn = document.getElementById(map[k].btn);
+      var pnl = document.getElementById(map[k].panel);
+      btn.classList.toggle("on", active);
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+      pnl.classList.toggle("hidden", !active);
+    });
+    if (tabName === "due") renderActiveTrendChart();
+    if (tabName === "cross") renderCrossMatrix();
+  }
+
+  document.getElementById("tabShip").addEventListener("click", function () { switchMainTab("ship"); });
+  document.getElementById("tabDue").addEventListener("click", function () { switchMainTab("due"); });
+  document.getElementById("tabCross").addEventListener("click", function () { switchMainTab("cross"); });
+
+  Array.prototype.forEach.call(document.getElementById("shipFilterBar").querySelectorAll("[data-sfilter]"), function (btn) {
+    btn.addEventListener("click", function () {
+      state.shipFilter = btn.getAttribute("data-sfilter");
+      Array.prototype.forEach.call(document.getElementById("shipFilterBar").querySelectorAll("[data-sfilter]"), function (x) { x.classList.remove("on"); });
+      btn.classList.add("on");
+      renderShipping();
+    });
+  });
+  Array.prototype.forEach.call(document.getElementById("shipSortBar").querySelectorAll("[data-ssort]"), function (btn) {
+    btn.addEventListener("click", function () {
+      state.shipSort = btn.getAttribute("data-ssort");
+      Array.prototype.forEach.call(document.getElementById("shipSortBar").querySelectorAll("[data-ssort]"), function (x) { x.classList.remove("on"); });
+      btn.classList.add("on");
+      renderShipping();
+    });
+  });
+
+  Array.prototype.forEach.call(document.getElementById("trendMainTabs").querySelectorAll("[data-panel]"), function (btn) {
+    btn.addEventListener("click", function () {
+      state.trendGroup = btn.getAttribute("data-panel");
+      state.hiddenSeries = {};
+      Array.prototype.forEach.call(document.getElementById("trendMainTabs").querySelectorAll("[data-panel]"), function (x) { x.classList.remove("on"); });
+      btn.classList.add("on");
+      document.getElementById("periodSubTabs").classList.toggle("hidden", state.trendGroup !== "period");
+      document.getElementById("chSubTabs").classList.toggle("hidden", state.trendGroup !== "channel");
+      renderActiveTrendChart();
+    });
+  });
+
+  document.getElementById("toggleLabelsBtn").addEventListener("click", function () {
+    state.showLabels = !state.showLabels;
+    this.classList.toggle("on", state.showLabels);
+    renderActiveTrendChart();
+  });
+  document.getElementById("toggleWarnLineBtn").addEventListener("click", function () {
+    state.showWarnLine = !state.showWarnLine;
+    this.classList.toggle("on", state.showWarnLine);
+    renderActiveTrendChart();
+  });
+  document.getElementById("resetSeriesBtn").addEventListener("click", function () {
+    state.hiddenSeries = {};
+    renderActiveTrendChart();
+    showToast("已恢复显示全部折线");
+  });
+
+  Array.prototype.forEach.call(document.getElementById("dueFilterBar").querySelectorAll("[data-dfilter]"), function (btn) {
+    btn.addEventListener("click", function () {
+      state.dueFilter = btn.getAttribute("data-dfilter");
+      Array.prototype.forEach.call(document.getElementById("dueFilterBar").querySelectorAll("[data-dfilter]"), function (x) { x.classList.remove("on"); });
+      btn.classList.add("on");
+      renderDueTable();
+    });
+  });
+  Array.prototype.forEach.call(document.getElementById("dueSortBar").querySelectorAll("[data-dsort]"), function (btn) {
+    btn.addEventListener("click", function () {
+      state.dueSort = btn.getAttribute("data-dsort");
+      Array.prototype.forEach.call(document.getElementById("dueSortBar").querySelectorAll("[data-dsort]"), function (x) { x.classList.remove("on"); });
+      btn.classList.add("on");
+      renderDueTable();
+    });
+  });
+  document.getElementById("dueSearchInput").addEventListener("input", function () {
+    state.dueSearch = this.value || "";
+    renderDueTable();
+  });
+  document.getElementById("ratingModeBtn").addEventListener("click", function () {
+    state.strictRating = !state.strictRating;
+    syncRatingBtnUI();
+    renderDueTable();
+    renderSummaryAndArchive();
+    renderShipping();
+    if (state.activeTab === "cross") renderCrossMatrix();
+    showToast(state.strictRating ? "已切换为严格按一期坏账率公式评级" : "已切换为显示原周报人工评级");
+  });
+
+  document.getElementById("toggleAllArchBtn").addEventListener("click", function () {
+    state.archAllOpen = !state.archAllOpen;
+    this.textContent = state.archAllOpen ? "全部收起" : "全部展开";
+    Array.prototype.forEach.call(document.getElementById("archiveWrap").querySelectorAll("details.archive"), function (d, idx) {
+      d.open = state.archAllOpen ? true : (idx === 0);
+    });
+  });
+
+  function applyTheme(t) {
+    state.theme = t;
+    document.documentElement.setAttribute("data-theme", t);
+    var btn = document.getElementById("themeBtn");
+    var isDark = t === "dark";
+    btn.classList.toggle("on", isDark);
+    btn.setAttribute("aria-pressed", isDark ? "true" : "false");
+    btn.textContent = isDark ? "浅色模式" : "深色模式";
+    try { window.localStorage.setItem("3c_dashboard_theme", t); } catch (e) {}
+    if (state.activeTab === "due") renderActiveTrendChart();
+    if (state.activeTab === "cross") renderCrossMatrix();
+  }
+  try {
+    var savedTheme = window.localStorage.getItem("3c_dashboard_theme");
+    if (savedTheme === "dark" || savedTheme === "light") state.theme = savedTheme;
+  } catch (e) {}
+
+  document.getElementById("themeBtn").addEventListener("click", function () {
+    applyTheme(state.theme === "dark" ? "light" : "dark");
+  });
+
+  document.getElementById("presentBtn").addEventListener("click", function () {
+    state.presentMode = !state.presentMode;
+    document.getElementById("root").classList.toggle("present", state.presentMode);
+    this.classList.toggle("on", state.presentMode);
+    this.setAttribute("aria-pressed", state.presentMode ? "true" : "false");
+    this.textContent = state.presentMode ? "退出演示" : "演示模式";
+    setTimeout(function () {
+      if (state.activeTab === "due") renderActiveTrendChart();
+      if (state.activeTab === "cross") renderCrossMatrix();
+    }, 60);
+  });
+
+  document.getElementById("fsBtn").addEventListener("click", function () {
+    try {
+      if (document.fullscreenElement) {
+        document.exitFullscreen();
+      } else if (document.documentElement.requestFullscreen) {
+        var p = document.documentElement.requestFullscreen();
+        if (p && p.catch) {
+          p.catch(function () { showToast("当前预览窗口限制全屏，已支持演示模式放大字号"); });
+        }
+      }
+    } catch (e) {
+      showToast("可点击右上角展开按钮放大视图");
+    }
+  });
+
+  var modal = document.getElementById("dataModal");
+  document.getElementById("shareGuideBtn").addEventListener("click", function () { modal.classList.remove("hidden"); });
+  document.getElementById("dataCenterBtn").addEventListener("click", function () { modal.classList.remove("hidden"); });
+  document.getElementById("closeModalBtn").addEventListener("click", function () { modal.classList.add("hidden"); });
+  modal.addEventListener("click", function (e) { if (e.target === modal) modal.classList.add("hidden"); });
+
+  document.getElementById("dlHtmlBtn").addEventListener("click", function () {
+    modal.classList.add("hidden");
+    var htmlStr = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+    modal.classList.remove("hidden");
+    downloadBlob("index.html", htmlStr, "text/html;charset=utf-8;");
+  });
+
+  document.getElementById("dlShipCsvBtn").addEventListener("click", function () {
+    var rows = [["渠道", "类型", "本月发货(台)", "已付清(台)", "购买金支付中(台)", "上周累计(台)", "周净增(台)", "占比"]];
+    DASHBOARD_DATA.ship.forEach(function (c) {
+      rows.push([c.name, c.type || "常规", c.v, c.v - c.pay, c.pay, c.prev, c.v - c.prev, c.share]);
+    });
+    downloadCsv("3C监管机_12月发货周报_1211.csv", rows);
+  });
+
+  document.getElementById("dlDueCsvBtn").addEventListener("click", function () {
+    var rows = [["渠道", "一期坏账率", "一期笔数", "二期坏账率", "二期笔数", "三期坏账率", "四期坏账率", "五期坏账率", "账单逾期率", "总坏账/总账单", "订单完成率", "周环比", "严格一期评级", "原表人工评级", "状态"]];
+    due.forEach(function (c) {
+      var cur = c.cur;
+      rows.push([c.name, cur.p1, cur.p1n, cur.p2, cur.p2n, cur.p3, cur.p4, cur.p5, cur.all, cur.alln, cur.done, cur.delta, calcStrictRating(cur.p1).r, cur.r, c.st]);
+    });
+    downloadCsv("3C监管机_渠道逾期明细_1211.csv", rows);
+  });
+
+  document.getElementById("dlTrendCsvBtn").addEventListener("click", function () {
+    var rows = [["周次", "统计区间", "一期坏账率", "二期坏账率", "三期坏账率", "四期坏账率", "五期坏账率", "账单逾期率", "坏账/账单笔数", "M2+坏账笔数", "订单完成率"]];
+    weeks.forEach(function (w) {
+      var t = w.total;
+      rows.push([w.wk, w.range, t.p1, t.p2, t.p3, t.p4, t.p5, t.all, t.alln, m2Count(t), t.done]);
+    });
+    downloadCsv("3C监管机_6周大盘逾期趋势_1106_1211.csv", rows);
+  });
+
+  document.getElementById("exportCrossCsvBtn").addEventListener("click", function () {
+    var rows = [["渠道", "类型", "12月发货(台)", "周净增(台)", "支付中(台)", "存量一期账单数", "一期坏账率", "总账单逾期率", "M2+坏账笔数", "一期评级", "状态"]];
+    getMergedChannels().forEach(function (c) {
+      rows.push([c.name, c.type || "常规", c.shipV, c.shipV - c.shipPrev, c.shipPay, c.bills, c.p1Str, c.allStr, c.m2, c.r, c.st]);
+    });
+    downloadCsv("3C监管机_全渠道产风联动全景表_1211.csv", rows);
+  });
+
+  document.getElementById("copyTplBtn").addEventListener("click", function () {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(fridayTemplateText).then(function () {
+          showToast("已复制周五更新模板");
+        }).catch(function () { fallbackCopy(fridayTemplateText); });
+      } else {
+        fallbackCopy(fridayTemplateText);
+      }
+    } catch (e) {
+      fallbackCopy(fridayTemplateText);
+    }
+  });
+
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); showToast("已复制周五更新模板"); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  var resizeTimer = null;
+  window.addEventListener("resize", function () {
+    if (resizeTimer) clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () {
+      if (state.activeTab === "due") renderActiveTrendChart();
+      if (state.activeTab === "cross") renderCrossMatrix();
+    }, 120);
+  });
+
+  // 初始化渲染
+  syncRatingBtnUI();
+  renderHeaderAndKpis();
+  renderShipping();
+  initTrendSubTabs();
+  renderSummaryAndArchive();
+  renderDueTable();
+  applyTheme(state.theme);
+})();
+</script>
+</body>
+</html>

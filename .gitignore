@@ -1,0 +1,5 @@
+.tools/
+.DS_Store
+*.command
+永久固定链接.txt
+使用说明.md
